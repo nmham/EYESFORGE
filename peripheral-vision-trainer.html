@@ -1419,6 +1419,102 @@
     .stage.playing.color-hold-active .apm-key-legend{display:block}
     .stage.playing.color-hold-active::after{content:"";position:absolute;inset:0;z-index:8;pointer-events:none;border:5px solid var(--hold-color);box-shadow:inset 0 0 65px -24px var(--hold-color)}
     @media(max-width:600px){.apm-key-legend{right:12px;bottom:120px;padding:8px}.apm-key-legend .key-chip{width:30px;height:30px}.apm-key-legend .key-row{gap:8px}}
+    .practice-feedback-ring{position:absolute;inset:-8px;border:2px solid transparent;border-radius:50%;opacity:0;pointer-events:none}
+    .center-mark[data-aa-phase="windup"] .reticle-ring{border-color:#ffc77c;box-shadow:0 0 18px #ffb34e66,inset 0 0 12px #ffb34e33}
+    .center-mark[data-aa-phase="ready"] .reticle-core{background:radial-gradient(circle,#efffff 0 18%,#9dffc4 20% 44%,#44e69a99 48% 65%,transparent 68%);box-shadow:0 0 22px #68ffb5aa,0 0 38px #68ffb555}
+    .center-mark[data-aa-phase="ready"] .practice-feedback-ring{opacity:.85;border-color:#83ffb2;box-shadow:0 0 15px #83ffb277}
+    .center-mark[data-aa-phase="critical"] .reticle-core{background:radial-gradient(circle,#fffbe1 0 22%,#a9ffd4 24% 50%,#48e9b9aa 52% 65%,transparent 68%);box-shadow:0 0 26px #a4ffcecc,0 0 46px #fbdc7d88;animation:none}
+    .center-mark[data-aa-phase="critical"] .reticle-ring{border:2px solid #f8e7a5;box-shadow:0 0 22px #8affbd99;animation:practiceReticleBloom 700ms ease-out both}
+    .center-mark[data-aa-phase="critical"] .practice-feedback-ring{border-color:#9dffd0;box-shadow:0 0 20px #9dffd077;animation:practiceReticleWave 700ms ease-out both}
+    .center-mark[data-aa-phase="early"] .reticle-ring,.center-mark[data-aa-phase="late"] .reticle-ring,.center-mark[data-aa-phase="cancel"] .reticle-ring{border:2px solid #ffb77f;box-shadow:0 0 18px #ffb77f77;animation:none}
+    .center-mark[data-aa-phase="blocked"] .reticle-core{background:radial-gradient(circle,#ffecd3 0 18%,#ffb36c 20% 46%,#e8783799 50% 65%,transparent 68%);box-shadow:0 0 24px #ffa65ca8;animation:none}
+    .center-mark[data-aa-phase="blocked"] .reticle-ring{border:2px solid #ffb36c;box-shadow:0 0 20px #ff9d5877;animation:none}
+    .center-mark[data-aa-phase="blocked"] .practice-feedback-ring{opacity:.8;border-color:#ffb36c;box-shadow:0 0 14px #ff9d5855}
+    @keyframes practiceReticleWave{0%{opacity:.95;transform:scale(.9)}100%{opacity:0;transform:scale(1.65)}}
+    @keyframes practiceReticleBloom{0%{opacity:1;transform:scale(1)}100%{opacity:.2;transform:scale(1.3)}}
+    @media(prefers-reduced-motion:reduce){.center-mark[data-aa-phase="critical"] .practice-feedback-ring,.center-mark[data-aa-phase="critical"] .reticle-ring{animation:none;opacity:.7}}
+    .practice-skillbar{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:17;display:flex;gap:7px;pointer-events:auto}
+    .stage.target-practice-ui{min-height:0}
+    .stage.target-practice-ui .survival-hp{position:fixed;top:62px;bottom:auto}
+    #multitaskLayer .survival-hp.show{display:flex;bottom:16px;z-index:25}
+    .practice-skillbar[hidden]{display:none}
+    .practice-progress{bottom:94px}
+    .practice-skill-slot{--skill-color:#8cdae9;position:relative;width:58px;height:62px;box-sizing:border-box;border:1px solid #7e918d;border-bottom:3px solid var(--skill-color);border-radius:4px;background:linear-gradient(145deg,#243138,#10191e);overflow:hidden;color:#fff;flex:none;font-variant-numeric:tabular-nums}
+    .practice-skill-icon{position:absolute;left:15px;top:14px;width:28px;height:28px;background:var(--skill-color);mask:var(--skill-icon) center/contain no-repeat;-webkit-mask:var(--skill-icon) center/contain no-repeat}
+    .practice-skill-key{position:absolute;left:5px;top:2px;z-index:2;font:700 12px/16px system-ui;color:#f4f1dc;text-shadow:0 1px 2px #000}
+    .practice-skill-cover{position:absolute;inset:0;background:#03080dd9;transform-origin:bottom;pointer-events:none}
+    .practice-skill-value{position:absolute;inset:0;display:grid;place-items:center;z-index:1;font:700 21px/1 system-ui;text-shadow:0 1px 3px #000;letter-spacing:0}
+    .practice-skill-slot[data-status="ready"]{border-color:var(--skill-color)}
+    .practice-skill-slot[data-status="ready"] .practice-skill-value{align-items:end;padding-bottom:3px;font-size:9px;color:#d7f8e6}
+    .practice-skill-slot[data-status="locked"]{border-color:#465359;border-bottom-color:#647078}
+    .practice-skill-slot[data-status="locked"] .practice-skill-icon{opacity:.35}
+    .practice-skill-slot[data-status="locked"] .practice-skill-value{font-size:11px;color:#d0d8dc}
+    .practice-skill-unlock{position:absolute;bottom:2px;left:0;right:0;z-index:2;text-align:center;font:10px/14px system-ui;color:#c8d4d8}
+    @media(max-width:1000px){.practice-skillbar{bottom:66px}.practice-skill-slot{width:54px;height:58px}.practice-skill-icon{left:13px;top:13px}.practice-progress{bottom:128px}}
+    /* Public menu: mode selection, optional settings, and records have distinct homes. */
+    #controls.public-menu { width: min(1040px,100%); padding: 0; gap: 0; border-radius: 8px; background: #171a1c; box-shadow: none; backdrop-filter: none; }
+    .menu.public-menu-shell { padding:64px 20px 68px; }
+    .public-menu-shell .menu-inner { width:min(1040px,100%); gap:14px; }
+    .stage:has(#controls:not(.hidden)) > .topbar,
+    .stage:has(#controls:not(.hidden)) > .hud-bottom { visibility:hidden; }
+    .stage:has(#controls:not(.hidden)) > .cursor-panel-toggle { top:14px; right:20px; }
+    .stage:has(#controls:not(.hidden)) > .release-toggle { bottom:14px; right:20px; }
+    .public-menu .mobile-mode-select { display:none; }
+    .public-menu [hidden] { display: none !important; }
+    .public-menu .menu-tabs { display:flex; gap:24px; padding:0 24px; border-bottom:1px solid #363a3d; }
+    .public-menu .menu-tabs button { border:0; border-bottom:2px solid transparent; background:none; color:#b9c1c5; padding:17px 2px; font:inherit; font-size:14px; cursor:pointer; }
+    .public-menu .menu-tabs button[aria-selected=true] { color:#ffbf47; border-bottom-color:#ffbf47; }
+    .public-menu .settings-scroll { display:block; padding:0; scrollbar-gutter:auto; }
+    .public-menu .menu-page { padding:22px 24px; }
+    .public-menu .training-layout { display:grid; grid-template-columns:minmax(0,1.4fr) minmax(240px,1fr); gap:28px; }
+    .public-menu .mode-group + .mode-group { margin-top:18px; }
+    .public-menu h2 { font-size:17px; margin:0 0 14px; line-height:1.4; }
+    .public-menu h3 { font-size:12px; color:#b9c1c5; margin:0 0 8px; font-weight:500; }
+    .public-menu .mode-choices { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px; }
+    .public-menu .mode-choices .button { min-height:42px; padding:9px 12px; text-align:left; font-size:13px; font-weight:500; background:#22272a; color:#edf1f3; border:1px solid #41474b; border-radius:5px; letter-spacing:0; transform:none; box-shadow:none; white-space:normal; }
+    .public-menu .mode-choices .button:hover { background:#303639; border-color:#879297; }
+    .public-menu .mode-choices .button[aria-pressed=true] { background:#392f1c; border-color:#f4b53f; color:#ffd783; }
+    .public-menu .mode-choices .button[aria-pressed=true]::after { content:' ✓'; float:right; }
+    .public-menu .session-setup { min-width:0; padding-left:26px; border-left:1px solid #363a3d; }
+    .public-menu .session-setup h2 { font-size:23px; color:#fff; margin-bottom:16px; }
+    .public-menu .mode-facts { margin:0 0 22px; display:grid; gap:8px; }
+    .public-menu .mode-facts dt { font-size:12px; color:#b9c1c5; }
+    .public-menu .mode-facts dd { margin:0 0 5px; color:#eef2f4; font-size:14px; line-height:1.65; overflow-wrap:anywhere; }
+    .public-menu .duration-choices { display:flex; gap:6px; flex-wrap:wrap; justify-content:flex-start; margin:8px 0 16px; }
+    .public-menu .duration-choices button { min-width:0; flex:1; min-height:36px; padding:6px 13px; font-size:13px; letter-spacing:0; border-radius:5px; background:#22272a; color:#edf1f3; border:1px solid #586166; box-shadow:none; }
+    .public-menu .duration-choices button[aria-pressed=true] { background:#392f1c; color:#ffd783; border-color:#f4b53f; }
+    .public-menu .survival-toggle { width:100%; min-height:42px; text-align:left; padding:10px 12px; font-size:13px; background:#22272a; border-color:#41474b; color:#edf1f3; box-shadow:none; letter-spacing:0; }
+    .public-menu .survival-toggle[aria-pressed=true] { border-color:#77dcb6; color:#a5f2d4; background:#20372d; }
+    .public-menu .menu-context { margin-top:14px; font-size:13px; }
+    .public-menu .menu-context select { max-width:100%; padding:8px; background:#22272a; color:#fff; border:1px solid #586166; border-radius:4px; }
+    .public-menu .menu-context label { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+    .public-menu .menu-context small { display:none; }
+    .public-menu .menu-context #attackSettings { display:grid; gap:10px; }
+    .public-menu .settings-fields { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px 28px; }
+    .public-menu .settings-fields .field { width:auto; min-width:0; align-items:stretch; }
+    .public-menu .settings-fields input { width:100%; }
+    .public-menu .extra-settings { display:flex; gap:10px; flex-wrap:wrap; padding-top:22px; margin-top:22px; border-top:1px solid #363a3d; }
+    .public-menu .extra-settings button { min-height:38px; font-size:13px; padding:7px 12px; letter-spacing:0; }
+    .public-menu .start-row { padding:16px 24px; border-top:1px solid #363a3d; gap:18px; justify-content:space-between; background:#1e2224; }
+    .public-menu .session-summary { min-width:0; font-size:13px; line-height:1.6; color:#c9d0d4; overflow-wrap:anywhere; }
+    .public-menu .start-row .button { min-width:200px; min-height:46px; font-size:15px; flex-shrink:0; letter-spacing:0; }
+    .public-menu :focus-visible { outline:2px solid #9ee5ff; outline-offset:3px; }
+    .public-menu .ranking { margin:0; }
+    #titleBlock h1 { font-size:36px; }
+    #titleBlock p { font-size:14px; }
+    @media(max-width:700px) {
+      .public-menu .mode-group { display:none; }
+      .public-menu .mobile-mode-select { display:block; width:100%; padding:12px; font:inherit; font-size:14px; background:#22272a; color:#fff; border:1px solid #586166; border-radius:5px; }
+      .public-menu .training-layout { grid-template-columns:1fr; gap:22px; }
+      .public-menu .session-setup { border-left:0; padding:0; }
+      .public-menu .menu-page { padding:18px; }
+      .public-menu .settings-fields { grid-template-columns:1fr; }
+      .public-menu .menu-tabs { gap:22px; padding:0 18px; }
+      .public-menu .start-row { padding:12px 18px; flex-direction:column; align-items:stretch; gap:8px; }
+      .public-menu .start-row .button { width:100%; min-width:0; }
+      #titleBlock h1 { font-size:28px; }
+    }
+    @media(max-height:800px) { .public-menu .menu-page { padding-top:14px; padding-bottom:14px; } .public-menu .mode-group + .mode-group { margin-top:12px; } .public-menu .mode-choices .button { min-height:36px; padding:7px 10px; } .public-menu-shell #titleBlock h1 { font-size:28px; } .menu.public-menu-shell { padding-top:48px; padding-bottom:48px; } }
   </style>
 </head>
 <body>
@@ -1504,7 +1600,7 @@
             <button class="button ghost helpable" type="button" id="gridNineBtn" aria-pressed="false" data-help="中央の狭い3×3の配置に大きめの的を常に3つ表示。撃つと空いている枠へ即補充されます。">GridShot 3×3</button>
             <button class="button ghost helpable" type="button" id="apmBtn" data-help="5から1まで数字の的を順番に撃ちます。5個を消すとすぐ次の5個が出ます。">APM</button>
             <button class="button ghost helpable" type="button" id="apmColorBtn" aria-pressed="false" data-help="周囲のライトと同じ色のQ・W・E・Rを押しながら5→1を撃ちます。1まで撃ち終えると次の色に切り替わります。">APM Color Hold</button>
-            <button class="button ghost helpable" type="button" id="survivalBtn" data-help="3回外したら即ゲームオーバーです。正確さを崩さず撃ち続けるモードです。">Survival</button>
+            <button class="button ghost helpable" type="button" id="survivalBtn" aria-pressed="false" data-help="どの種目にも追加できる設定です。3回ミスするとゲームオーバー。マルチタスクの失敗も1HPずつ減ります。">Survival OFF</button>
             <button class="button ghost helpable" type="button" id="attackMoveBtn" aria-pressed="false" data-help="水色のMOVEを右クリックしてから、Aキー→オレンジの的を左クリック。1発ごとにMOVEの右クリックが必要です。">Attack Move</button>
             <button class="button ghost helpable" type="button" id="soundBtn" data-help="効果音のON/OFFです。音量は画面下のVOLで調整できます。">Sound ON</button>
           </div>
@@ -1527,6 +1623,11 @@
           </div>
           <button class="button ghost helpable" type="button" id="multitaskBtn" aria-pressed="false" data-help="的・WS回避・AD位置キープ・SPACE飛行の4タスク。10秒ごとに追加され、30秒以降は4つのまま続きます。">Multitask 4</button>
           <button class="button ghost helpable" type="button" id="multitaskFiveBtn" aria-pressed="false" data-help="最初の4タスクに加え、40秒からミニマップのレーン指定も追加される5タスク版です。">Multitask 5</button>
+          <button class="button ghost" id="targetPracticeBtn" type="button" aria-pressed="false">Target Select</button>
+          <label id="targetPracticeMap" hidden>マップ
+            <select id="targetPracticeRange"><option value="melee">メレー</option><option value="ranged">レンジド</option></select>
+            <small id="targetPracticeVersion">Target Select v14 / 全種目Survival</small>
+          </label>
           <div class="mode-help" id="modeHelp" aria-live="polite"></div>
           <section class="ranking" aria-label="ランキング">
             <h3 id="rankingTitle">Ranking</h3>
@@ -1598,20 +1699,12 @@
     </div>
     <button class="release-toggle" type="button" id="releaseNotesBtn" aria-expanded="false" aria-controls="releaseNotesPanel">更新情報</button>
     <section class="release-panel" id="releaseNotesPanel" aria-label="更新情報">
-      <h2>EYES FORGE v0.10.0</h2>
-      <small>2026.08.08</small>
+      <h2>EYES FORGE v0.11.0</h2>
+      <small>2026.11.27</small>
       <ul>
-        <li>3回外したら即ゲームオーバーになるSurvivalモードを追加</li>
-        <li>的の色の濃さと的の大きさを調整できる設定を追加</li>
-        <li>APMの記録時間がプレイ開始時の秒数で保存されるように修正</li>
-        <li>メニュー項目をかざした時と音量変更時に、音量確認用の小さなプレビュー音を追加</li>
-        <li>APMスコアを有効クリック数、所要時間、1.8倍補正で計算する方式に変更</li>
-        <li>APMを5〜1に戻し、開始数字「5」をアシスト表示</li>
-        <li>APMで大きい数字ほど前面に表示されるように調整</li>
-        <li>APMの的サイズを通常寄りに戻し、的同士の重なりを許容</li>
-        <li>APMモードを追加</li>
-        <li>APM散らばり調整とAPMスコア表示を追加</li>
-        <li>Web公開版とアプリ風インストール設定を追加</li>
+        <li>全種目でサバイバルを選択可能。3回ミスすると終了します。</li>
+        <li>的の色の濃さ・大きさ・動きを設定から調整できます。</li>
+        <li>APMは5から1の順に的を撃つ種目。的の広がりも調整できます。</li>
       </ul>
       <button type="button" id="releaseNotesClose">閉じる</button>
     </section>
@@ -1895,6 +1988,27 @@
       if (kind === "hit") {
         playPopTone(now, 340, 0.075, 0.06);
       }
+      if (kind === "unlock") {
+        playTone({ frequency: 165, start: now, duration: 0.18, type: "sine", gain: 0.045 });
+        [660,830,990,1320].forEach((frequency,i)=>playTone({frequency,start:now+i*.045,duration:.16+i*.025,type:"sine",gain:.035-i*.004}));
+        playPopTone(now, 390, 0.09, 0.055);
+      }
+      if (kind === "practice-aa") {
+        playPopTone(now, 260, 0.09, 0.065);
+        playTone({ frequency: 140, start: now, duration: 0.1, type: "triangle", gain: 0.035 });
+        playNoise(now, 0.025, 0.018);
+      }
+      if (kind === "input-blocked") {
+        playTone({frequency:185,start:now,duration:.065,type:"sine",gain:.035});
+        playTone({frequency:135,start:now+.03,duration:.055,type:"triangle",gain:.018});
+      }
+      if (kind.startsWith("practice-skill-")) {
+        const ultimate=kind==="practice-skill-r",dash=kind==="practice-skill-e";
+        playPopTone(now, ultimate?180:dash?420:300, ultimate?.15:.11, .085);
+        playTone({ frequency: ultimate?82:145, start: now, duration: ultimate?.32:.18, type:"sine",gain:.06 });
+        playNoise(now,.065,.024);
+        [660,990,1320].forEach((frequency,i)=>playTone({frequency:dash?frequency*1.2:frequency,start:now+.025+i*.028,duration:ultimate?.24:.13,type:"sine",gain:.025-i*.005}));
+      }
       if (kind === "move") {
         playTone({ frequency: 480, start: now, duration: 0.045, type: "sine", gain: 0.035 });
       }
@@ -1928,15 +2042,25 @@
     }
 
     function eventName() {
+      return baseEventName()+(state.survivalMode?" + Survival":"");
+    }
+    function baseEventName() {
+      if (state.multitask) return "Multitask "+(state.multitaskTasks===5?5:4);
+      if (state.targetPractice) return "Target Select / " + (document.getElementById("targetPracticeRange").value === "melee" ? "メレー" : "レンジド");
       if (state.attackMove) return `Attack Move${state.attackTiming ? ` / AS ${state.attackSpeed.toFixed(3)}` : ""}${state.movingFocus ? " + 中心移動" : ""}`;
       if (state.apmMode) return `APM${state.apmColorHold ? " Color Hold" : ""}${state.movingFocus ? " + 中心移動" : ""}`;
       if (state.gridShot) return `${state.gridMany && state.gridColor ? "ColorShot" : "GridShot"}${state.gridMany ? " 80" : state.gridNine ? " 3×3" : ""}${state.gridMany && document.getElementById("manyChallenge").checked ? " Challenge" : ""}${state.movingFocus ? " + 中心移動" : ""}`;
-      if (state.survivalMode) return `Survival${state.movingFocus ? " + 中心移動" : ""}`;
       if (state.movingFocus) return "中心移動";
       return "通常";
     }
 
     function eventKey(duration = state.duration) {
+      const key=baseEventKey(duration);
+      return state.survivalMode&&!key.startsWith("survival-")?key+"-survival3":key;
+    }
+    function baseEventKey(duration = state.duration) {
+      if (state.multitask) return "multitask-"+(state.multitaskTasks===5?5:4)+"-"+duration;
+      if (state.targetPractice) return "target-select-v3-main-only-" + document.getElementById("targetPracticeRange").value + "-" + duration;
       if (state.attackMove) return `attack-move-${state.attackTiming ? `as20-${state.attackSpeed.toFixed(3)}-` : ""}${state.movingFocus ? "moving" : "static"}-${duration}`;
       const manyMode = (state.gridColor ? "color-80" : "grid-80") + (document.getElementById("manyChallenge").checked ? "-endless2" : "-wave");
       const mode = state.apmMode ? (state.apmColorHold ? "apm-color-hold-v2" : "apm-arealme") : state.gridShot ? (state.gridMany ? manyMode : state.gridNine ? "grid-3x3" : "grid") : state.survivalMode ? "survival" : "single";
@@ -2085,6 +2209,7 @@
       results.classList.remove("show");
       menu.style.pointerEvents = "auto";
       renderRanking();
+      refreshPublicMenu();
     }
 
     function showFeedback(text, good = true) {
@@ -2101,6 +2226,7 @@
     }
 
     function currentScoreValue() {
+      if (state.targetPractice) return Math.max(0,state.hits+targetPractice.bonus-targetPractice.penalties);
       if (!state.apmMode) return state.hits;
       if (!state.apmStartedAt || !state.hits) return 0;
       const elapsedMs = Math.max(1000, performance.now() - state.apmStartedAt);
@@ -2111,10 +2237,10 @@
       const remainingMisses = Math.max(0, survivalMissLimit - state.survivalMisses);
       survivalStat.classList.toggle("show", state.survivalMode);
       survivalMiss.textContent = `${remainingMisses}/${survivalMissLimit}`;
-      survivalHp.classList.toggle("show", state.survivalMode);
-      survivalHp.setAttribute("aria-label", `残りHP ${remainingMisses} / ${survivalMissLimit}`);
-      survivalHp.querySelectorAll("span").forEach((heart, index) => {
-        heart.classList.toggle("depleted", index >= remainingMisses);
+      document.querySelectorAll(".survival-hp").forEach(hud=>{
+        hud.classList.toggle("show",state.survivalMode);
+        hud.setAttribute("aria-label",`残りHP ${remainingMisses} / ${survivalMissLimit}`);
+        hud.querySelectorAll("span").forEach((heart,index)=>heart.classList.toggle("depleted",index>=remainingMisses));
       });
     }
 
@@ -2863,7 +2989,7 @@
       }
     }
 
-    function registerMiss(x, y, size, expired = false) {
+    function registerMiss(x, y, size, expired = false, silent = false) {
       if (!state.playing) return;
       state.attempts += 1;
       state.combo = 0;
@@ -2871,8 +2997,8 @@
         state.survivalMisses += 1;
       }
       makeBurst(x, y, size, "miss-burst");
-      playSound("miss");
-      if (!state.gridShot && !state.apmMode) {
+      if (!silent) playSound("miss");
+      if (!state.gridShot && !state.apmMode && !state.targetPractice) {
         clearTarget();
       }
       updateHud();
@@ -2882,6 +3008,7 @@
         endGame();
         return;
       }
+      if (state.targetPractice) return;
       if (state.gridShot) {
         fillGridTargets();
       } else if (state.apmMode) {
@@ -2904,6 +3031,7 @@
       if (round > 1) showFeedback("ROUND " + round, true);
     }
     function startGame() {
+      if (state.targetPractice) { startTargetPractice(); return; }
       if (state.multitask) { startMultitask(); return; }
       clearInterval(state.gameTimer);
       clearTarget();
@@ -2936,6 +3064,7 @@
     }
 
     function endGame() {
+      stopTargetPractice();
       stopColorHold();
       resetAttackTiming();
       setAttackArmed(false);
@@ -2955,6 +3084,8 @@
         resultTitle.textContent = "Time Up / Round " + state.challengeRound;
       }
       resultScore.textContent = state.score;
+      practiceResult.hidden=!state.targetPractice;
+      if(state.targetPractice)practiceResult.textContent="CRITICAL "+targetPractice.criticals+" / BONUS +"+targetPractice.bonus+" / PENALTY -"+targetPractice.penalties;
       resultAccuracy.textContent = `${accuracy}%`;
       resultCombo.textContent = state.bestCombo;
       resultReaction.textContent = `${avg}ms`;
@@ -2968,6 +3099,7 @@
     }
 
     function showMenu() {
+      stopTargetPractice();
       stopColorHold();
       resetAttackTiming();
       state.playing = false;
@@ -2985,7 +3117,9 @@
       if (event.target.closest(".cursor-panel, .cursor-panel-toggle, .release-panel, .release-toggle, .audio-control, .hud-bottom")) return;
       if (state.attackMove) {
         event.preventDefault();
+        const missedAttack=state.survivalMode&&event.button===0&&state.attackArmed&&state.attackMoved&&(!state.attackTiming||!state.attackPending);
         setAttackArmed(false);
+        if(missedAttack)registerMiss(event.clientX,event.clientY,50,false);
         return;
       }
       if (!acceptShot(event)) return;
@@ -3104,6 +3238,9 @@
     });
 
     function updateShotModeButtons() {
+      state.targetPractice = false;
+      document.getElementById("targetPracticeBtn").setAttribute("aria-pressed","false");
+      document.getElementById("targetPracticeMap").hidden=true;
       if (!state.gridShot) state.gridMany = false;
       document.getElementById("gridManyBtn").setAttribute("aria-pressed", String(state.gridShot && state.gridMany && !state.gridColor));
       document.getElementById("gridManyBtn").textContent = state.gridShot && state.gridMany && !state.gridColor ? "GridShot 80 ON" : "GridShot 80";
@@ -3127,7 +3264,7 @@
       apmBtn.setAttribute("aria-pressed", String(state.apmMode));
       apmBtn.textContent = state.apmMode ? "APM ON" : "APM";
       survivalBtn.setAttribute("aria-pressed", String(state.survivalMode));
-      survivalBtn.textContent = state.survivalMode ? "Survival ON" : "Survival";
+      survivalBtn.textContent = state.survivalMode ? "Survival ON" : "Survival OFF";
       updateSurvivalHud();
       syncScoreLabels();
     }
@@ -3242,7 +3379,6 @@
       state.gridNine = false;
       if (state.gridShot) {
         state.apmMode = false;
-        state.survivalMode = false;
         state.attackMove = false;
       }
       playSound("toggle");
@@ -3257,7 +3393,7 @@
       state.gridMany = false;
       const enabled=!(state.gridShot&&state.gridNine);
       state.gridShot=enabled;state.gridNine=enabled;
-      state.apmMode=state.survivalMode=state.attackMove=false;
+      state.apmMode=state.attackMove=false;
       updateShotModeButtons();renderRanking();playSound("toggle");
       if(state.playing)spawnTarget();
     });
@@ -3265,7 +3401,7 @@
       const enabled = !(state.gridShot && state.gridMany && !state.gridColor);
       state.gridColor = false;
       state.gridShot = state.gridMany = enabled;
-      state.gridNine = state.apmMode = state.survivalMode = state.attackMove = false;
+      state.gridNine = state.apmMode = state.attackMove = false;
       updateShotModeButtons(); renderRanking(); playSound("toggle");
       if (state.playing) spawnTarget();
     });
@@ -3273,7 +3409,7 @@
       const enabled = !(state.gridShot && state.gridMany && state.gridColor);
       state.gridShot = state.gridMany = enabled;
       state.gridColor = true;
-      state.gridNine = state.apmMode = state.survivalMode = state.attackMove = false;
+      state.gridNine = state.apmMode = state.attackMove = false;
       updateShotModeButtons(); renderRanking(); playSound("toggle");
       if (state.playing) spawnTarget();
     });
@@ -3305,7 +3441,6 @@
       state.apmMode = enable;
       if (state.apmMode) {
         state.gridShot = false;
-        state.survivalMode = false;
         state.attackMove = false;
       }
       state.apmNext = apmStartNumber;
@@ -3374,26 +3509,19 @@
     apmColorBtn.addEventListener("click",()=>{
       const enable=!(state.apmMode&&state.apmColorHold);
       state.apmColorHold=enable;state.apmMode=enable;
-      if(enable){state.gridShot=false;state.survivalMode=false;state.attackMove=false;state.multitask=false;}
+      if(enable){state.gridShot=false;state.attackMove=false;state.multitask=false;}
       state.apmNext=apmStartNumber;playSound("toggle");updateShotModeButtons();renderRanking();
     });
     document.addEventListener("click",()=>apmColorBtn.setAttribute("aria-pressed",String(state.apmMode&&state.apmColorHold)));
 
     survivalBtn.addEventListener("click", () => {
       state.survivalMode = !state.survivalMode;
-      if (state.survivalMode) {
-        state.gridShot = false;
-        state.apmMode = false;
-        state.attackMove = false;
-      }
       state.survivalMisses = 0;
       playSound("toggle");
-      updateShotModeButtons();
+      survivalBtn.setAttribute("aria-pressed",String(state.survivalMode));
+      survivalBtn.textContent=state.survivalMode?"Survival ON":"Survival OFF";
       renderRanking();
       updateHud();
-      if (state.playing) {
-        spawnTarget();
-      }
     });
 
     window.addEventListener("blur", () => {
@@ -3406,7 +3534,6 @@
       if (state.attackMove) {
         state.gridShot = false;
         state.apmMode = false;
-        state.survivalMode = false;
       }
       playSound("toggle");
       updateShotModeButtons();
@@ -3430,6 +3557,7 @@
     multiLayer.setAttribute("aria-label", "Multitask");
     multiLayer.innerHTML = '<header><strong>MULTITASK</strong><span id="multiScore">0.0 s</span><span id="multiPhase">1 / 4 TASKS</span><button class="button ghost" id="multiExit" type="button">終了</button></header><canvas id="multiCanvas" aria-label="的・WASD回避・浮遊・ミニマップの同時操作"></canvas><div id="multiResult" hidden><h2>GAME OVER</h2><p id="multiReason"></p><strong id="multiFinal"></strong><p id="multiBest"></p><button class="button" id="multiRetry" type="button">Retry</button><button class="button ghost" id="multiMenu" type="button">Menu</button></div>';
     document.body.appendChild(multiLayer);
+    const multiSurvivalHp=survivalHp.cloneNode(true);multiSurvivalHp.id="multiSurvivalHp";multiLayer.append(multiSurvivalHp);
     const multiIntro = document.createElement("section");
     multiIntro.id="multiIntro"; multiIntro.hidden=true;
     multiIntro.setAttribute("role","dialog");
@@ -3447,7 +3575,14 @@
       multi.intro=true; multi.keys.clear();
       const [title,description]=multiInstructions[multi.phase-1];
       document.getElementById("multiIntroTitle").textContent=title;
-      document.getElementById("multiIntroText").textContent=description+" 説明中は全タスクとスコアを停止しています。";
+      const survivalDescriptions=[
+        "的を2回クリックして壊します。各的は10秒以内。空振り・時間切れは1HP減少。",
+        "Wで上、Sで下に移動。右から来る弾に当たると1HP減少。",
+        "A・Dで緑の範囲へ移動し、1秒キープ。10秒以内に達成できないと1HP減少。",
+        "スペース長押しで上昇、離すと下降。赤い障害物に当たると1HP減少。",
+        "指定されたレーンを6秒以内にクリック。間違いや時間切れは1HP減少。"
+      ];
+      document.getElementById("multiIntroText").textContent=(state.survivalMode?survivalDescriptions[multi.phase-1]+" 3回ミスで終了です。":description)+" 説明中は全タスクとスコアを停止しています。";
       multiIntro.hidden=false;
     }
     document.getElementById("multiContinue").addEventListener("click",()=>{
@@ -3496,6 +3631,7 @@
     function startMultitask() {
       multi.maxTasks = state.multitaskTasks === 5 ? 5 : 4;
       state.playing = false;
+      state.survivalMisses=0;updateSurvivalHud();
       clearInterval(state.gameTimer);
       clearTarget();
       resetAttackTiming();
@@ -3532,7 +3668,7 @@
       cancelAnimationFrame(multi.frame);
       let best = multi.elapsed;
       try {
-        const bestKey = multi.maxTasks === 5 ? "eyesforge-multitask-best-v1" : "eyesforge-multitask-4-best-v1";
+        const bestKey = (multi.maxTasks === 5 ? "eyesforge-multitask-best-v1" : "eyesforge-multitask-4-best-v1")+(state.survivalMode?"-survival3":"");
         const old = Number(localStorage.getItem(bestKey));
         best = Math.max(Number.isFinite(old) ? old : 0, best);
         localStorage.setItem(bestKey, String(best));
@@ -3553,6 +3689,14 @@
       multiTargets.replaceChildren();
       showMenu();
     }
+    function failMultitask(reason,recover=()=>{}){
+      if(!multi.running)return;
+      if(!state.survivalMode){endMultitask(reason);return;}
+      recover();state.survivalMisses+=1;updateSurvivalHud();
+      if(state.survivalMisses>=survivalMissLimit){endMultitask(reason+" / 3 MISS");return;}
+      playSound("miss");
+      document.getElementById("multiPhase").textContent="MISS / HP "+(survivalMissLimit-state.survivalMisses)+"/"+survivalMissLimit;
+    }
     function multiStep(dt) {
       const before = multi.phase;
       multi.elapsed += dt;
@@ -3570,7 +3714,7 @@
         showMultiIntro();
         return;
       }
-      if (multi.targets.some(t => multi.elapsed >= t.due)) return endMultitask("TARGET / 的の制限時間切れ");
+      if (multi.targets.some(t => multi.elapsed >= t.due)) return failMultitask("TARGET / 的の制限時間切れ",()=>{multi.targets=multi.targets.map((t,i)=>multi.elapsed>=t.due?multiTarget(i):t);});
       if (multi.phase >= 2) {
         const dy = Number(multi.keys.has("KeyS"))-Number(multi.keys.has("KeyW"));
         multi.player.y = Math.max(.04,Math.min(.96,multi.player.y+dy*dt*.55));
@@ -3583,13 +3727,13 @@
           if (multi.elapsed < shot.fire) continue;
           shot.x -= dt*.7;
           if (Math.hypot((shot.x-multi.player.x)*area.w,(shot.y-multi.player.y)*area.h) < scale*.045)
-            return endMultitask("DODGE / スキルに被弾");
+            return failMultitask("DODGE / スキルに被弾",()=>{multi.shots=multi.shots.filter(s=>s!==shot);});
         }
         multi.shots = multi.shots.filter(s => s.x > -.08);
       }
       if (multi.phase >= 3) {
         const hold=multi.hold;
-        if (multi.elapsed >= hold.due) return endMultitask("HOLD / 指定位置の時間切れ");
+        if (multi.elapsed >= hold.due) return failMultitask("HOLD / 指定位置の時間切れ",()=>{hold.due=multi.elapsed+10;hold.time=0;});
         const dx=Number(multi.keys.has("KeyD"))-Number(multi.keys.has("KeyA"));
         hold.x=Math.max(.04,Math.min(.96,hold.x+dx*dt*.5));
         hold.time=Math.abs(hold.x-hold.goal)<=.07 ? hold.time+dt : 0;
@@ -3617,12 +3761,12 @@
           const nearestX = Math.max(obstacle.x,Math.min(obstacle.x+obstacle.w,.35));
           const nearestY = Math.max(top,Math.min(top+obstacle.h,multi.float.y));
           if (Math.hypot((.35-nearestX)*area.w,(multi.float.y-nearestY)*area.h)<7)
-            return endMultitask("FLIGHT / 障害物に衝突");
+            return failMultitask("FLIGHT / 障害物に衝突",()=>{multi.flightObstacles=multi.flightObstacles.filter(o=>o!==obstacle);multi.float.vy=0;});
         }
         multi.flightObstacles = multi.flightObstacles.filter(o=>o.x+o.w>0);
       }
       if (multi.phase >= 5) {
-        if (multi.lane && multi.elapsed >= multi.laneDue) return endMultitask("MAP / レーン指定の時間切れ");
+        if (multi.lane && multi.elapsed >= multi.laneDue) return failMultitask("MAP / レーン指定の時間切れ",()=>{multi.lane="";multi.nextLane=multi.elapsed+3;});
         if (!multi.lane && multi.elapsed >= multi.nextLane) {
           const names = Object.keys(multiLanes).filter(n => n !== multi.previousLane);
           multi.lane = names[Math.floor(Math.random()*names.length)];
@@ -3762,7 +3906,7 @@
       if(index===0) {
         const a=multiArea(0),radius=multiTargetRadius(a);
         const i=multi.targets.findIndex(t=>Math.hypot(x-a.x-t.x*a.w,y-a.y-t.y*a.h)<=radius+5);
-        if(i<0)return;
+        if(i<0){if(state.survivalMode)failMultitask("TARGET / 空振り");return;}
         multi.targets[i].hp--;playSound("hit");
         const burst=document.createElement("div");
         burst.className="hit-burst";
@@ -3778,7 +3922,7 @@
         const points=multiLanes[multi.lane];
         if(points.slice(1).some((p,i)=>segmentDistance(nx,ny,points[i],p)<=.085)) {
           multi.lane="";multi.nextLane=multi.elapsed+3;playSound("hit");
-        } else endMultitask("MAP / 指定と違うレーン");
+        } else failMultitask("MAP / 指定と違うレーン",()=>{multi.lane="";multi.nextLane=multi.elapsed+3;});
       }
       multiDraw();
     });
@@ -3825,22 +3969,445 @@
     for (const [id,tasks] of [["multitaskBtn",4],["multitaskFiveBtn",5]]) {
       document.getElementById(id).addEventListener("click",()=>{
         const enabled=!(state.multitask && state.multitaskTasks===tasks);
-        state.attackMove=state.gridShot=state.apmMode=state.survivalMode=false;
+        state.attackMove=state.gridShot=state.apmMode=false;
         updateShotModeButtons();
         state.multitask=enabled;
         state.multitaskTasks=tasks;
         document.getElementById(id).setAttribute("aria-pressed",String(enabled));
         document.getElementById(id).textContent="Multitask "+tasks+(enabled?" ON":"");
+        renderRanking();
         playSound("toggle");
       });
     }
 
+    const practiceCanvas=document.createElement("canvas");
+    practiceCanvas.style.cssText="position:absolute;inset:0;width:100%;height:100%;z-index:5;display:none;touch-action:none;cursor:inherit";
+    practiceCanvas.setAttribute("aria-label","Target Select 練習フィールド");
+    stage.append(practiceCanvas);
+    const practiceCtx=practiceCanvas.getContext("2d");
+    const practiceStatus=document.createElement("div");
+    practiceStatus.style.cssText="display:none";
+    practiceStatus.hidden=true;stage.append(practiceStatus);
+    const practiceProgress=document.createElement("div");
+    const practiceReticle=document.querySelector(".center-mark");
+    const practiceFeedbackRing=document.createElement("span");practiceFeedbackRing.className="practice-feedback-ring";practiceReticle.append(practiceFeedbackRing);
+    practiceProgress.className="practice-progress";practiceProgress.style.cssText="position:fixed;left:50%;transform:translateX(-50%);z-index:7;color:#cfdbdc;text-align:center;pointer-events:none;font-size:12px;width:min(620px,90%);line-height:1.7";
+    practiceProgress.hidden=true;stage.append(practiceProgress);
+    const practiceResult=document.createElement("p");practiceResult.hidden=true;practiceResult.style.cssText="font-size:13px;color:#d9e6eb";results.append(practiceResult);
+    const targetPractice={running:false,frame:null,last:0,width:1,height:1,targets:[],shots:[],player:null,aim:{x:0,y:0},selected:null,pending:null,aaReady:0,qReady:0,ranged:false};
+    const practiceUnlocks=[{at:6,label:"W"},{at:10,label:"E"},{at:15,label:"R"}];
+    /*
+     * Lucide icons: ISC License, Copyright (c) 2026 Lucide Icons and Contributors.
+     * Permission to use, copy, modify, and/or distribute this software for any
+     * purpose with or without fee is hereby granted, provided that the above
+     * copyright notice and this permission notice appear in all copies.
+     * THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+     * WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+     * MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+     * ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+     * WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+     * ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+     * OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+     * Crosshair derived from Feather: MIT License, Copyright (c) 2013-present Cole Bemis.
+     * Permission is hereby granted, free of charge, to any person obtaining a copy
+     * of this software and associated documentation files (the "Software"), to deal
+     * in the Software without restriction, including without limitation the rights
+     * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+     * copies of the Software, and to permit persons to whom the Software is
+     * furnished to do so, subject to the following conditions:
+     * The above copyright notice and this permission notice shall be included in all
+     * copies or substantial portions of the Software.
+     * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+     * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+     * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+     * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+     * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+     * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+     */
+    const practiceSkillIcons={
+      q:'<circle cx="12" cy="12" r="10"/><line x1="22" x2="18" y1="12" y2="12"/><line x1="6" x2="2" y1="12" y2="12"/><line x1="12" x2="12" y1="6" y2="2"/><line x1="12" x2="12" y1="22" y2="18"/>',
+      burst:'<path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/><path d="M20 2v4"/><path d="M22 4h-4"/><circle cx="4" cy="20" r="2"/>',
+      e:'<path d="M4 16v-2.38C4 11.5 2.97 10.5 3 8c.03-2.72 1.49-6 4.5-6C9.37 2 10 3.8 10 5.5c0 3.11-2 5.66-2 8.68V16a2 2 0 1 1-4 0Z"/><path d="M20 20v-2.38c0-2.12 1.03-3.12 1-5.62-.03-2.72-1.49-6-4.5-6C14.63 6 14 7.8 14 9.5c0 3.11 2 5.66 2 8.68V20a2 2 0 1 0 4 0Z"/><path d="M16 17h4"/><path d="M4 13h4"/>'
+    };
+    const practiceSkillbar=document.createElement("div");practiceSkillbar.className="practice-skillbar";practiceSkillbar.hidden=true;practiceSkillbar.setAttribute("role","group");practiceSkillbar.setAttribute("aria-label","スキルのクールダウン");stage.append(practiceSkillbar);
+    practiceSkillbar.addEventListener("pointerdown",event=>event.stopPropagation());
+    const practiceSkillSlots=[
+      {key:"Q",at:0,field:"qReady",cooldown:950,color:"#7dd9f3",icon:"q",name:"直線スキル"},
+      {key:"W",at:6,field:"wReady",cooldown:3500,color:"#a8e6b2",icon:"burst",name:"周囲への波動"},
+      {key:"E",at:10,field:"eReady",cooldown:3000,color:"#b7c6fa",icon:"e",name:"ダッシュ攻撃"},
+      {key:"R",at:15,field:"rReady",cooldown:6500,color:"#f6cf83",icon:"burst",name:"広範囲攻撃"}
+    ].map(spec=>{
+      const slot=document.createElement("div");slot.className="practice-skill-slot";slot.dataset.key=spec.key;slot.setAttribute("role","img");slot.tabIndex=0;slot.style.setProperty("--skill-color",spec.color);
+      const svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+practiceSkillIcons[spec.icon]+'</svg>';
+      slot.style.setProperty("--skill-icon",'url("data:image/svg+xml,'+encodeURIComponent(svg)+'")');
+      const icon=document.createElement("span");icon.className="practice-skill-icon";
+      const cover=document.createElement("span");cover.className="practice-skill-cover";
+      const value=document.createElement("span");value.className="practice-skill-value";
+      const key=document.createElement("span");key.className="practice-skill-key";key.textContent=spec.key;
+      const unlock=document.createElement("span");unlock.className="practice-skill-unlock";
+      for(const node of [icon,cover,value,key,unlock])node.setAttribute("aria-hidden","true");
+      slot.append(icon,cover,value,key,unlock);practiceSkillbar.append(slot);
+      return {...spec,slot,cover,value,unlock};
+    });
+    function updatePracticeSkills(now){
+      const p=targetPractice;
+      for(const spec of practiceSkillSlots){
+        const locked=p.unlockProgress<spec.at,end=spec.key==="Q"?Math.max(p.qReady,p.qInputReady):p[spec.field],remaining=Math.max(0,end-now);
+        const status=locked?"locked":remaining>0?"cooldown":"ready";
+        const text=locked?"未解放":remaining>0?(Math.ceil(remaining/100)/10).toFixed(1):"READY";
+        if(spec.slot.dataset.status!==status)spec.slot.dataset.status=status;
+        if(spec.value.textContent!==text)spec.value.textContent=text;
+        const progress=locked?p.unlockProgress+"/"+spec.at:"";if(spec.unlock.textContent!==progress)spec.unlock.textContent=progress;
+        spec.cover.style.transform="scaleY("+(locked?1:Math.min(1,remaining/spec.cooldown))+")";
+        const label=spec.key+" "+spec.name+" / "+(locked?"未解放 "+progress:remaining>0?"残り "+text+"秒":"使用可能");
+        if(spec.slot.getAttribute("aria-label")!==label){spec.slot.setAttribute("aria-label",label);spec.slot.title=label;}
+      }
+    }
+    function practiceReplaceTarget(t){
+      const p=targetPractice,index=p.targets.indexOf(t);if(index<0)return;
+      p.targets[index]=newPracticeTarget(t.main);
+      if(t.main){
+        const previous=t.slot||[155,0];
+        const choices=[[155,-35],[155,35],[-190,-25],[-190,25]].filter(slot=>Math.hypot(slot[0]-previous[0],slot[1]-previous[1])>=75);
+        const replacement=p.targets[index];replacement.slot=choices[Math.floor(Math.random()*choices.length)];replacement.spawnAt=performance.now()+260;
+        const offset=Math.min(p.width*.38,450),edge=24;
+        const arrivals=[{x:Math.max(edge,p.width/2-offset),y:p.height/2-70},{x:Math.min(p.width-edge,p.width/2+offset),y:p.height/2+70}];
+        const far=arrivals.filter(point=>Math.hypot(point.x-p.player.x,point.y-p.player.y)>=Math.min(240,p.width*.4));
+        const origin=(far.length?far:arrivals)[Math.floor(Math.random()*(far.length||arrivals.length))];
+        replacement.entry={x:origin.x,y:origin.y,start:replacement.spawnAt};replacement.chase=true;replacement.x=origin.x;replacement.y=origin.y;
+        makeBurst(t.x,t.y,t.r*3.2,"hit-burst");showFeedback("TARGET DOWN",true);
+      }
+      if(p.selected===t){p.selected=null;p.player.goal={x:p.player.x,y:p.player.y};}
+    }
+    function practiceCritical(now){
+      const p=targetPractice;p.criticals++;p.critStreak++;
+      const before=p.unlockProgress;p.unlockProgress+=p.critStreak>=3?2:1;p.bonus+=2;
+      const unlocked=practiceUnlocks.filter(item=>before<item.at&&p.unlockProgress>=item.at);
+      if(unlocked.length){playSound("unlock");p.unlockNotice=unlocked.map(item=>item.label+" 解放").join(" · ");p.unlockNoticeUntil=now+2200;}
+      showFeedback(unlocked.length?unlocked.map(item=>item.label).join(" / ")+" UNLOCK":"CRITICAL +2",true);
+      p.criticalGlow=now+260;
+      p.combatCue={target:p.lastAA?.target,text:"AA → Q 成功",color:"#8affb0",until:now+700};
+    }
+    function practiceTiming(now){
+      const p=targetPractice;
+      if(p.pending){p.combatCue={target:p.pending.target,text:"早すぎ / AA前",color:"#ffb976",until:now+650};p.critStreak=0;p.penalties++;showFeedback("EARLY -1",false);updateHud();return null;}
+      if(!p.lastAA||p.lastAA.used)return null;
+      p.lastAA.used=true;
+      const delay=now-p.lastAA.at;
+      if(delay>=0&&delay<=180)return {target:p.lastAA.target,awarded:false};
+      p.combatCue={target:p.lastAA.target,text:"遅すぎ",color:"#ffb976",until:now+650};p.critStreak=0;p.penalties++;showFeedback("LATE -1",false);updateHud();return null;
+    }
+    function resizeTargetPractice(){
+      const p=targetPractice,r=stage.getBoundingClientRect();p.width=r.width;p.height=r.height;
+      const d=Math.min(devicePixelRatio||1,2);practiceCanvas.width=Math.round(r.width*d);practiceCanvas.height=Math.round(r.height*d);practiceCtx.setTransform(d,0,0,d,0,0);
+      if(p.player){p.player.x=Math.max(20,Math.min(p.width-20,p.player.x));p.player.y=Math.max(85,Math.min(p.height-100,p.player.y));p.player.goal={x:p.player.x,y:p.player.y};}
+      const lane=practiceTargetBounds();
+      p.targets.forEach(t=>{t.x=Math.max(lane.left,Math.min(lane.right,t.x));t.y=Math.max(lane.top,Math.min(lane.bottom,t.y));if(t.entry){t.entry.x=Math.max(24,Math.min(p.width-24,t.entry.x));t.entry.y=Math.max(85,Math.min(p.height-100,t.entry.y));}});
+    }
+    function practiceTargetBounds(){
+      const p=targetPractice,halfW=Math.min(270,Math.max(30,p.width*.32)),halfH=Math.min(95,Math.max(24,p.height*.13));
+      return {left:p.width/2-halfW,right:p.width/2+halfW,top:p.height/2-halfH,bottom:p.height/2+halfH};
+    }
+    function newPracticeTarget(main=false){
+      const bounds=practiceTargetBounds(),angle=Math.random()*Math.PI*2;
+      return {x:bounds.left+Math.random()*(bounds.right-bounds.left),y:bounds.top+Math.random()*(bounds.bottom-bounds.top),vx:Math.cos(angle)*105,vy:Math.sin(angle)*70,r:main?26:20,main,hp:main?4:3,motionPhase:Math.random()*Math.PI*2};
+    }
+    function stopTargetPractice(){
+      const p=targetPractice;p.running=false;cancelAnimationFrame(p.frame);p.frame=null;p.pending=null;p.shots=[];p.selected=null;p.armed=false;p.slash=null;
+      p.attackCommand=false;
+      practiceCanvas.style.display="none";practiceStatus.hidden=practiceProgress.hidden=true;
+      practiceSkillbar.hidden=true;
+      stage.classList.remove("target-practice-ui");
+      delete practiceReticle.dataset.aaPhase;
+    }
+    function startTargetPractice(){
+      stopColorHold();stopTargetPractice();clearInterval(state.gameTimer);clearTarget();resetStats();
+      const p=targetPractice;p.running=true;p.ranged=document.getElementById("targetPracticeRange").value==="ranged";
+      stage.classList.add("target-practice-ui");
+      p.targets=[];resizeTargetPractice();p.player={x:p.width/2,y:p.height/2,goal:{x:p.width/2,y:p.height/2}};
+      p.aim={x:p.width/2+100,y:p.height/2};p.aaReady=p.qReady=0;p.last=performance.now();
+      Object.assign(p,{criticals:0,critStreak:0,unlockProgress:0,bonus:0,penalties:0,lastAA:null,criticalGlow:0,wReady:0,eReady:0,rReady:0,field:null,waveTime:0,unlockNotice:"",unlockNoticeUntil:0,combatCue:null,aaInputReady:0,qInputReady:0,attackCommand:false,inputBlockedUntil:0,blockedSoundAt:-Infinity});
+      p.targets=[newPracticeTarget(true)];p.targets[0].chase=true;
+      state.sessionDuration=state.duration;state.remaining=state.duration;state.startedAt=performance.now();state.playing=true;
+      stage.classList.add("playing");titleBlock.classList.add("hidden");controls.classList.add("hidden");results.classList.remove("show");menu.style.pointerEvents="none";
+      practiceCanvas.style.display="block";practiceStatus.hidden=practiceProgress.hidden=false;playSound("start");updateHud();
+      practiceSkillbar.hidden=false;updatePracticeSkills(performance.now());
+      document.getElementById("sessionMeta").textContent="TARGET SELECT v14 / 全種目Survival / 的 52px";
+      state.gameTimer=setInterval(()=>{state.remaining=Math.max(0,Math.ceil(state.duration-(performance.now()-state.startedAt)/1000));timeEl.textContent=state.remaining;timerFill.style.transform="scaleX("+(state.remaining/state.duration)+")";if(!state.remaining)endGame();},100);
+      p.frame=requestAnimationFrame(drawTargetPractice);
+    }
+    function practiceHit(t,now,silentMiss=false,attack={}){
+      const p=targetPractice;if(!p.running||!state.playing||!p.targets.includes(t)||now<(t.spawnAt||0))return;
+      const damage=attack.damage||1;
+      if(!t.main){registerMiss(t.x,t.y,t.r*2,false,silentMiss);t.hp-=damage;if(t.hp<=0)practiceReplaceTarget(t);return;}
+      const actual=Math.min(t.hp,damage);
+      state.hits+=actual;state.attempts+=actual;state.combo++;state.bestCombo=Math.max(state.bestCombo,state.combo);state.reactions.push(Math.round(now-state.startedAt));
+      t.hp-=damage;playSound("hit");makeBurst(t.x,t.y,t.r*2,"hit-burst");
+      if(attack.critical&&!attack.critical.awarded&&attack.critical.target===t){attack.critical.awarded=true;practiceCritical(now);}
+      if(t.hp<=0)practiceReplaceTarget(t);
+      state.score=currentScoreValue();updateHud();
+    }
+    function practicePoint(event){const r=stage.getBoundingClientRect();return{x:event.clientX-r.left,y:event.clientY-r.top};}
+    function practiceBlockedInput(now){
+      const p=targetPractice;p.inputBlockedUntil=now+420;
+      if(now-p.blockedSoundAt>=250){p.blockedSoundAt=now;playSound("input-blocked");}
+    }
+    practiceCanvas.addEventListener("pointermove",event=>{targetPractice.aim=practicePoint(event);updateCursorPosition(event);});
+    practiceCanvas.addEventListener("contextmenu",event=>event.preventDefault());
+    practiceCanvas.addEventListener("pointerdown",event=>{
+      if(!targetPractice.running||![0,2].includes(event.button))return;
+      event.preventDefault();event.stopPropagation();const p=targetPractice,point=practicePoint(event);p.aim=point;
+      if(event.button===0&&!p.armed)return;
+      let selected=null;
+      if(event.button===2)selected=p.targets.find(t=>performance.now()>=(t.spawnAt||0)&&Math.hypot(t.x-point.x,t.y-point.y)<=t.r+3)||null;
+      if(event.button===0){
+        let distance=110;
+        for(const t of p.targets){if(performance.now()<(t.spawnAt||0))continue;const d=Math.hypot(t.x-point.x,t.y-point.y);if(d<distance){distance=d;selected=t;}}
+      }
+      const now=performance.now();
+      if(selected){
+        const tooSoon=now<p.aaInputReady;
+        p.aaInputReady=now+700;
+        if(tooSoon){practiceBlockedInput(now);p.armed=false;p.pending=null;p.attackCommand=false;p.selected=null;p.player.goal={x:p.player.x,y:p.player.y};return;}
+      }
+      if(p.pending&&selected===p.pending.target){p.armed=false;return;}
+      if(p.pending){p.combatCue={target:p.pending.target,text:"AA キャンセル",color:"#ffb976",until:performance.now()+650};p.pending=null;}
+      p.selected=selected;
+      p.attackCommand=Boolean(selected);
+      p.armed=false;
+      p.player.goal=point;
+    });
+    window.addEventListener("keydown",event=>{
+      const p=targetPractice;if(!p.running||!["KeyA","KeyQ","KeyW","KeyE","KeyR"].includes(event.code)||event.ctrlKey||event.altKey||event.metaKey||event.isComposing)return;
+      if(event.target.closest("input,select,textarea,[contenteditable],.cursor-panel,.release-panel"))return;
+      event.preventDefault();const now=performance.now();
+      if(event.repeat){if(event.code==="KeyQ"){p.qInputReady=now+950;practiceBlockedInput(now);}return;}
+      if(event.code==="KeyA"){p.armed=true;return;}
+      if(event.code!=="KeyQ"){practiceCastReward(event.code,now);return;}
+      const tooSoon=now<p.qInputReady;
+      p.qInputReady=now+950;
+      if(tooSoon||now<p.qReady){practiceBlockedInput(now);return;}
+      const dx=p.aim.x-p.player.x,dy=p.aim.y-p.player.y,len=Math.hypot(dx,dy);if(len<1)return;
+      p.qReady=now+950;
+      playSound(p.ranged?"practice-skill-ranged":"practice-skill-melee");
+      const critical=practiceTiming(now),damage=1;
+      if(p.ranged)p.shots.push({x:p.player.x,y:p.player.y,vx:dx/len*700,vy:dy/len*700,life:1.3,kind:"skill",critical,damage});
+      else{
+        const angle=Math.atan2(dy,dx);p.slash={x:p.player.x,y:p.player.y,angle,until:now+180};
+        const hits=p.targets.filter(t=>{if(now<(t.spawnAt||0))return false;const tx=t.x-p.player.x,ty=t.y-p.player.y,along=tx*Math.cos(angle)+ty*Math.sin(angle),across=-tx*Math.sin(angle)+ty*Math.cos(angle);return Math.hypot(along-Math.max(0,Math.min(115,along)),across-Math.max(-14,Math.min(14,across)))<=t.r;});
+        if(!hits.length){p.critStreak=0;registerMiss(p.player.x+dx/len*100,p.player.y+dy/len*100,24,false);}
+        else {const hasMain=hits.some(t=>t.main);if(!hasMain)p.critStreak=0;hits.forEach(t=>practiceHit(t,now,hasMain,{kind:"skill",critical,damage}));}
+      }
+    });
+    function practiceCastReward(code,now){
+      const p=targetPractice,config={KeyW:{at:6,key:"wReady",cooldown:3500,radius:145,damage:1},KeyE:{at:10,key:"eReady",cooldown:3000,radius:75,damage:1},KeyR:{at:15,key:"rReady",cooldown:6500,radius:235,damage:2}}[code];
+      if(!config||p.unlockProgress<config.at||now<p[config.key])return;
+      p[config.key]=now+config.cooldown;
+      playSound("practice-skill-"+code.slice(-1).toLowerCase());
+      if(code==="KeyE"){
+        const dx=p.aim.x-p.player.x,dy=p.aim.y-p.player.y,len=Math.hypot(dx,dy);
+        if(len>1){const distance=Math.min(155,len);p.player.x=Math.max(20,Math.min(p.width-20,p.player.x+dx/len*distance));p.player.y=Math.max(85,Math.min(p.height-100,p.player.y+dy/len*distance));}
+        p.pending=null;p.selected=null;p.attackCommand=false;p.player.goal={x:p.player.x,y:p.player.y};
+      }
+      p.field={x:p.player.x,y:p.player.y,radius:config.radius,until:now+300,color:code==="KeyR"?"#ffd66e":"#8deefa"};
+      const hits=p.targets.filter(t=>now>=(t.spawnAt||0)&&(code!=="KeyW"||t.main)&&Math.hypot(t.x-p.player.x,t.y-p.player.y)<=config.radius+t.r),hasMain=hits.some(t=>t.main);
+      if(!hits.length)registerMiss(p.player.x,p.player.y,40,false);
+      else hits.forEach(t=>practiceHit(t,now,hasMain,{kind:code==="KeyW"?"w":"skill",damage:config.damage}));
+      showFeedback(code.slice(-1)+" CAST",true);
+    }
+    function drawTargetPractice(now){
+      const p=targetPractice;if(!p.running)return;
+      const dt=Math.min(.04,Math.max(0,(now-p.last)/1000));p.last=now;
+      const bounds=practiceTargetBounds();
+      p.waveTime+=dt;
+      const waveX=p.width/2+Math.sin(p.waveTime*.55)*Math.min(55,(bounds.right-bounds.left)*.15);
+      const waveY=p.height/2+Math.sin(p.waveTime*.3)*8;
+      const formation=[[155,0],[-130,-45],[-55,-45],[20,-45],[-130,45],[-55,45],[20,45]];
+      p.targets.forEach((t,index)=>{
+        if(t.vx===0&&t.vy===0)return;
+        if(t.chase){
+          if(now<(t.spawnAt||0))return;
+          const distanceToPlayer=Math.hypot(p.player.x-t.x,p.player.y-t.y);
+          if(!t.front&&distanceToPlayer<=140){t.front={x:distanceToPlayer>1?(t.x-p.player.x)/distanceToPlayer:1,y:distanceToPlayer>1?(t.y-p.player.y)/distanceToPlayer:0};t.stepAnchor={x:p.player.x+t.front.x*80,y:p.player.y+t.front.y*80};t.stepTime=0;}
+          const direction=t.front||{x:distanceToPlayer>1?(t.x-p.player.x)/distanceToPlayer:1,y:distanceToPlayer>1?(t.y-p.player.y)/distanceToPlayer:0};
+          if(t.front)t.stepTime+=dt;
+          const time=t.stepTime||0,side=t.front?Math.sin(time*4.8)*60+Math.sin(time*8.1+(t.motionPhase||0))*10:0;
+          const anchor=t.stepAnchor||{x:p.player.x+direction.x*80,y:p.player.y+direction.y*80};
+          const goalX=Math.max(t.r+12,Math.min(p.width-t.r-12,anchor.x-direction.y*side));
+          const goalY=Math.max(t.r+75,Math.min(p.height-t.r-95,anchor.y+direction.x*side));
+          const dx=goalX-t.x,dy=goalY-t.y,distance=Math.hypot(dx,dy),step=Math.min(distance,(t.front?310:250)*dt);
+          if(distance>1){t.x+=dx/distance*step;t.y+=dy/distance*step;}
+          t.x=Math.max(t.r+12,Math.min(p.width-t.r-12,t.x));t.y=Math.max(t.r+75,Math.min(p.height-t.r-95,t.y));
+          if(distanceToPlayer<110)t.entry=null;
+          return;
+        }
+        const slot=t.slot||formation[index],scale=Math.min(1,(bounds.right-bounds.left)/330);
+        t.x=Math.max(bounds.left,Math.min(bounds.right,waveX+(slot[0]+Math.sin(p.waveTime*.8+index)*4)*scale));
+        t.y=Math.max(bounds.top,Math.min(bounds.bottom,waveY+slot[1]+Math.sin(p.waveTime*.7+index)*3));
+      });
+      const range=p.ranged?290:68,player=p.player,t=p.selected;
+      if(p.pending&&now>=p.pending.at){const pending=p.pending;p.pending=null;if(p.targets.includes(pending.target)){
+        p.lastAA={at:now,target:pending.target,used:false};
+        playSound("practice-aa");
+        if(p.ranged)p.shots.push({x:player.x,y:player.y,target:pending.target,kind:"aa",life:2});
+        else if(Math.hypot(pending.target.x-player.x,pending.target.y-player.y)<=range+pending.target.r+12)practiceHit(pending.target,now,false,{kind:"aa"});
+        else showFeedback("OUT OF RANGE",false);
+      }}
+      let destination=player.goal;
+      if(t&&p.targets.includes(t)){
+        const distance=Math.hypot(t.x-player.x,t.y-player.y);
+        if(distance>range+t.r)destination=t;
+        else{destination=player;if(p.attackCommand&&!p.pending&&now>=p.aaReady){p.attackCommand=false;p.pending={target:t,at:now+180};p.aaReady=now+700;}}
+      }
+      if(!p.pending){const dx=destination.x-player.x,dy=destination.y-player.y,len=Math.hypot(dx,dy),step=Math.min(len,240*dt);if(len>1){player.x+=dx/len*step;player.y+=dy/len*step;}}
+      player.x=Math.max(20,Math.min(p.width-20,player.x));player.y=Math.max(85,Math.min(p.height-100,player.y));
+      for(const shot of p.shots){
+        const old={x:shot.x,y:shot.y};shot.life-=dt;
+        if(shot.kind==="aa"){
+          if(!p.targets.includes(shot.target)){shot.life=0;continue;}
+          const dx=shot.target.x-shot.x,dy=shot.target.y-shot.y,len=Math.hypot(dx,dy),step=620*dt;
+          if(len<=step+shot.target.r){practiceHit(shot.target,now,false,{kind:"aa"});shot.life=0;}else{shot.x+=dx/len*step;shot.y+=dy/len*step;}
+        }else{
+          shot.x+=shot.vx*dt;shot.y+=shot.vy*dt;
+          const dx=shot.x-old.x,dy=shot.y-old.y,den=dx*dx+dy*dy;
+          let hit=null,best=Infinity;
+          for(const enemy of p.targets){if(now<(enemy.spawnAt||0))continue;const u=Math.max(0,Math.min(1,((enemy.x-old.x)*dx+(enemy.y-old.y)*dy)/(den||1)));if(Math.hypot(enemy.x-old.x-u*dx,enemy.y-old.y-u*dy)<=enemy.r+5&&u<best){hit=enemy;best=u;}}
+          if(hit){if(!hit.main)p.critStreak=0;practiceHit(hit,now,false,{kind:"skill",critical:shot.critical,damage:shot.damage});shot.life=0;}
+          else if(shot.life<=0){p.critStreak=0;registerMiss(shot.x,shot.y,20,false);}
+        }
+      }
+      if(!p.running)return;
+      p.shots=p.shots.filter(s=>s.life>0);
+      const c=practiceCtx;c.clearRect(0,0,p.width,p.height);
+      c.strokeStyle="#79dce82b";c.lineWidth=1;c.beginPath();c.arc(player.x,player.y,range,0,Math.PI*2);c.stroke();
+      for(const enemy of p.targets){
+        if(now<(enemy.spawnAt||0))continue;
+        const sprite=practiceTargetSprite(enemy);c.drawImage(sprite,enemy.x-48,enemy.y-48,96,96);
+        if(p.selected===enemy){c.strokeStyle="#fff1c1";c.lineWidth=2;c.beginPath();c.arc(enemy.x,enemy.y,enemy.r,0,Math.PI*2);c.stroke();}
+        c.fillStyle=enemy.main?"#fff0c2":"#bdd2da";for(let i=0;i<enemy.hp;i++)c.fillRect(enemy.x-(enemy.hp*10-3)/2+i*10,enemy.y-enemy.r-9,7,3);
+      }
+      if(p.field&&now<p.field.until){c.save();c.globalAlpha=(p.field.until-now)/300;c.strokeStyle=p.field.color;c.lineWidth=3;c.beginPath();c.arc(p.field.x,p.field.y,p.field.radius*(1-(p.field.until-now)/600),0,Math.PI*2);c.stroke();c.restore();}
+      if(p.slash&&now<p.slash.until){c.save();c.globalAlpha=(p.slash.until-now)/180;c.translate(p.slash.x,p.slash.y);c.rotate(p.slash.angle);c.fillStyle="#8deefa30";c.fillRect(0,-14,115,28);c.strokeStyle="#a7f6ff";c.lineWidth=2;c.strokeRect(0,-14,115,28);c.beginPath();c.moveTo(0,0);c.lineTo(115,0);c.stroke();c.restore();}
+      c.fillStyle="#86eff4";c.beginPath();c.moveTo(player.x,player.y-12);c.lineTo(player.x+9,player.y);c.lineTo(player.x,player.y+12);c.lineTo(player.x-9,player.y);c.closePath();c.fill();
+      if(p.pending){c.strokeStyle="#fff2a0";c.lineWidth=3;c.beginPath();c.arc(player.x,player.y,18,-Math.PI/2,-Math.PI/2+Math.PI*2*(1-(p.pending.at-now)/180));c.stroke();}
+      else if(p.lastAA&&!p.lastAA.used&&now-p.lastAA.at<=180&&now>=Math.max(p.qReady,p.qInputReady)){c.strokeStyle="#83ffb2";c.lineWidth=3;c.beginPath();c.arc(player.x,player.y,21,0,Math.PI*2);c.stroke();}
+      const cue=p.combatCue&&now<p.combatCue.until?p.combatCue:null;
+      const ready=p.lastAA&&!p.lastAA.used&&now-p.lastAA.at<=180&&now>=Math.max(p.qReady,p.qInputReady);
+      const phase=now<p.inputBlockedUntil?"blocked":cue?(cue.text.includes("成功")?"critical":cue.text.includes("キャンセル")?"cancel":cue.text.includes("早")?"early":"late"):ready?"ready":p.pending?"windup":"idle";
+      if(practiceReticle.dataset.aaPhase!==phase)practiceReticle.dataset.aaPhase=phase;
+      practiceCanvas.dataset.timingCue="";
+      if(now<p.criticalGlow){c.strokeStyle="#fff0af";c.lineWidth=2;c.beginPath();c.arc(player.x,player.y,26+(1-(p.criticalGlow-now)/260)*18,0,Math.PI*2);c.stroke();}
+      for(const shot of p.shots){c.fillStyle=shot.kind==="skill"?"#8deefa":"#ffe1a4";c.beginPath();c.arc(shot.x,shot.y,shot.kind==="skill"?5:3,0,Math.PI*2);c.fill();}
+      const progressText="CRITICAL "+p.criticals+" / CHAIN "+p.critStreak;
+      if(practiceProgress.textContent!==progressText)practiceProgress.textContent=progressText;
+      updatePracticeSkills(now);
+      if(now<p.unlockNoticeUntil){c.fillStyle="#ffe59d";c.font="bold 16px sans-serif";c.textAlign="center";c.fillText(p.unlockNotice,p.width/2,p.height/2-105);}
+      p.frame=requestAnimationFrame(drawTargetPractice);
+    }
+    const practiceSprites=new Map();
+    function practiceTargetSprite(enemy){
+      const key=(enemy.main?"main":"gray")+enemy.r;
+      if(practiceSprites.has(key))return practiceSprites.get(key);
+      const image=document.createElement("canvas");image.width=image.height=192;
+      const c=image.getContext("2d");c.scale(2,2);const x=48,y=48,r=enemy.r,glow=enemy.main?"#ffb018":"#8296a2";
+      const face=c.createRadialGradient(x-r*.25,y-r*.3,0,x,y,r);
+      face.addColorStop(0,enemy.main?"#ffe589":"#bccad0");face.addColorStop(.48,enemy.main?"#ffb716":"#7b909b");face.addColorStop(.78,enemy.main?"#a76b08":"#3e4b53");face.addColorStop(1,"#1b2024");
+      c.shadowColor=glow;c.shadowBlur=enemy.main?16:6;c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fillStyle=face;c.fill();c.shadowBlur=0;c.strokeStyle=glow;c.lineWidth=1;c.stroke();
+      c.beginPath();c.arc(x,y,r*.68,0,Math.PI*2);c.strokeStyle="#191a1b99";c.lineWidth=1.5;c.stroke();
+      c.beginPath();c.arc(x,y,r*.16,0,Math.PI*2);c.fillStyle=enemy.main?"#ffd65266":"#a2b7bf55";c.fill();c.strokeStyle=enemy.main?"#fff0b5aa":"#cbdde377";c.lineWidth=1;c.stroke();
+      practiceSprites.set(key,image);return image;
+    }
+    document.getElementById("targetPracticeBtn").addEventListener("click",()=>{
+      const enabled=!state.targetPractice;state.gridShot=state.apmMode=state.attackMove=false;state.apmColorHold=false;updateShotModeButtons();state.targetPractice=enabled;
+      document.getElementById("targetPracticeBtn").setAttribute("aria-pressed",String(enabled));document.getElementById("targetPracticeMap").hidden=!enabled;renderRanking();playSound("toggle");
+    });
+    document.getElementById("targetPracticeRange").addEventListener("change",()=>renderRanking());
+    window.addEventListener("resize",()=>{if(targetPractice.running)resizeTargetPractice();});
+    window.addEventListener("blur",()=>{if(targetPractice.running)endGame();});
+    document.addEventListener("visibilitychange",()=>{if(document.hidden&&targetPractice.running)endGame();});
+
+    function setupPublicMenu() {
+      const panel=document.getElementById('controls'),scroll=panel.querySelector('.settings-scroll');
+      panel.classList.add('public-menu');
+      document.querySelector('#titleBlock p').textContent='視覚・判断・操作のトレーニング';
+      const modes=[
+        ['normalModeBtn','周辺視野','中央を見ながら、現れた的をクリック。','的を撃てた数がスコア。','視覚・クリック'],
+        ['gridShotBtn','GridShot','3つの的を自由な順番でクリック。','撃つとすぐに次の的を補充。','視覚・クリック'],
+        ['gridNineBtn','GridShot 3×3','中央の3×3の範囲で的をクリック。','大きめの的を常に3つ表示。','視覚・クリック'],
+        ['gridManyBtn','GridShot 80','80個の的を自由な順番でクリック。','すべて撃つと次のセットへ。','視覚・クリック'],
+        ['colorManyBtn','ColorShot 80','指定された色の的だけをクリック。','1色を撃ちきると次の色へ。','視覚・クリック'],
+        ['apmBtn','APM','数字の的を5 → 1の順にクリック。','5個撃つたびに次のセットへ。','判断・キー操作'],
+        ['apmColorBtn','APM Color Hold','ライトの色に対応するQ/W/E/Rを押しながら、5 → 1をクリック。','キーと色の対応はプレイ中の端に表示。','判断・キー操作'],
+        ['multitaskBtn','Multitask 4','クリック・W/S・A/D・Space。','10秒ごとに課題が増加。生存秒数がスコア。','判断・キー操作'],
+        ['multitaskFiveBtn','Multitask 5','4つの課題にミニマップのクリックを追加。','40秒後に5つ目の課題が開始。','判断・キー操作'],
+        ['attackMoveBtn','Attack Move','MOVEを右クリック → A → 的を左クリック。','攻撃の間に移動を挟む練習。','操作・タイミング'],
+        ['targetPracticeBtn','Target Select','右クリックで移動・攻撃。A → 左クリックでも攻撃。Qでスキル。','動く金色の的を狙う。W/E/Rは成功回数で解放。','操作・タイミング']
+      ];
+      const tabs=document.createElement('div');tabs.className='menu-tabs';tabs.setAttribute('role','tablist');tabs.setAttribute('aria-label','メニュー');
+      const pages=['トレーニング','設定','記録'].map((name,i)=>{
+        const tab=document.createElement('button');tab.type='button';tab.id='menuTab'+i;tab.textContent=name;tab.setAttribute('role','tab');tab.setAttribute('aria-controls','menuPage'+i);tab.setAttribute('aria-selected',String(i===0));tab.tabIndex=i===0?0:-1;tabs.append(tab);
+        const page=document.createElement('section');page.className='menu-page';page.id='menuPage'+i;page.setAttribute('role','tabpanel');page.setAttribute('aria-labelledby',tab.id);page.hidden=i!==0;
+        tab.addEventListener('click',()=>selectTab(i));return page;
+      });
+      function selectTab(index){pages.forEach((p,i)=>{p.hidden=i!==index;tabs.children[i].setAttribute('aria-selected',String(i===index));tabs.children[i].tabIndex=i===index?0:-1;});scroll.scrollTop=0;}
+      tabs.addEventListener('keydown',event=>{let i=[...tabs.children].indexOf(document.activeElement);if(i<0)return;if(event.key==='ArrowRight')i=(i+1)%3;else if(event.key==='ArrowLeft')i=(i+2)%3;else if(event.key==='Home')i=0;else if(event.key==='End')i=2;else return;event.preventDefault();selectTab(i);tabs.children[i].focus();});
+      panel.prepend(tabs);panel.style.gridTemplateRows='auto minmax(0,1fr) auto';
+      const layout=document.createElement('div');layout.className='training-layout';pages[0].append(layout);
+      const choices=document.createElement('section'),setup=document.createElement('section');setup.className='session-setup';layout.append(choices,setup);
+      const heading=document.createElement('h2');heading.textContent='種目を選ぶ';choices.append(heading);
+      const mobileSelect=document.createElement('select');mobileSelect.className='mobile-mode-select';mobileSelect.id='mobileModeSelect';mobileSelect.setAttribute('aria-label','種目を選ぶ');choices.append(mobileSelect);
+      for(const group of ['視覚・クリック','判断・キー操作','操作・タイミング']){const options=document.createElement('optgroup');options.label=group;for(const mode of modes.filter(m=>m[4]===group)){const option=document.createElement('option');option.value=mode[0];option.textContent=mode[1];options.append(option);}mobileSelect.append(options);}
+      mobileSelect.addEventListener('change',()=>document.getElementById(mobileSelect.value).click());
+      const normal=document.createElement('button');normal.id='normalModeBtn';normal.type='button';normal.className='button ghost';
+      normal.addEventListener('click',()=>{state.gridShot=state.gridMany=state.gridNine=state.apmMode=state.apmColorHold=state.attackMove=false;updateShotModeButtons();renderRanking();playSound('toggle');});
+      const activeId=()=>state.targetPractice?'targetPracticeBtn':state.multitask?(state.multitaskTasks===5?'multitaskFiveBtn':'multitaskBtn'):state.attackMove?'attackMoveBtn':state.apmMode?(state.apmColorHold?'apmColorBtn':'apmBtn'):state.gridShot?(state.gridMany?(state.gridColor?'colorManyBtn':'gridManyBtn'):state.gridNine?'gridNineBtn':'gridShotBtn'):'normalModeBtn';
+      for(const group of ['視覚・クリック','判断・キー操作','操作・タイミング']){
+        const section=document.createElement('div');section.className='mode-group';const title=document.createElement('h3');title.textContent=group;const row=document.createElement('div');row.className='mode-choices';section.append(title,row);choices.append(section);
+        for(const mode of modes.filter(m=>m[4]===group)){
+          const button=mode[0]===normal.id?normal:document.getElementById(mode[0]);row.append(button);button.classList.remove('helpable');
+          button.addEventListener('click',event=>{if(activeId()===button.id){event.stopImmediatePropagation();return;}},true);
+        }
+      }
+      setup.innerHTML='<h2 id="selectedModeTitle"></h2><dl class="mode-facts"><dt>操作</dt><dd id="selectedModeInput"></dd><dt>ルール</dt><dd id="selectedModeRule"></dd></dl><h3 id="durationLabel">プレイ時間</h3>';
+      const durations=document.querySelector('[aria-label="時間モード"]');durations.classList.add('duration-choices');setup.append(durations);durations.querySelectorAll('button').forEach(b=>b.textContent=b.dataset.duration+'秒');
+      survivalBtn.classList.add('survival-toggle');survivalBtn.classList.remove('helpable');setup.append(survivalBtn);
+      const context=document.createElement('div');context.className='menu-context';setup.append(context);
+      const challenge=document.getElementById('manyChallenge').closest('label');context.append(challenge,document.getElementById('attackSettings'),document.getElementById('targetPracticeMap'));
+      const fields=document.createElement('div');fields.className='settings-fields';pages[1].innerHTML='<h2>トレーニング設定</h2>';pages[1].append(fields);
+      document.querySelectorAll('#controls .field').forEach(field=>fields.append(field));
+      const extras=document.createElement('div');extras.className='extra-settings';extras.append(movingFocusBtn,calmBtn,soundBtn);pages[1].append(extras,modeHelp);
+      const menuVolume=document.createElement('label');menuVolume.className='field';menuVolume.textContent='効果音の音量 ';
+      const menuVolumeText=document.createElement('output'),menuVolumeInput=document.createElement('input');menuVolumeInput.id='menuVolume';menuVolumeInput.type='range';menuVolumeInput.min='0';menuVolumeInput.max='100';menuVolume.append(menuVolumeText,menuVolumeInput);fields.append(menuVolume);
+      menuVolumeInput.addEventListener('input',()=>{volume.value=menuVolumeInput.value;volume.dispatchEvent(new Event('input',{bubbles:true}));});
+      const recordsTitle=document.createElement('h2');recordsTitle.textContent='このブラウザの記録';pages[2].append(recordsTitle,document.querySelector('#controls .ranking'));
+      const summary=document.createElement('div');summary.className='session-summary';summary.id='sessionSummary';summary.setAttribute('aria-live','polite');panel.querySelector('.start-row').prepend(summary);
+      startBtn.textContent='トレーニング開始';startBtn.classList.remove('helpable');
+      // Move existing controls rather than cloning them, retaining their event handlers and settings.
+      scroll.replaceChildren(...pages);
+      const sync=()=>{
+        const selected=modes.find(m=>m[0]===activeId())||modes[0];
+        mobileSelect.value=selected[0];menuVolumeInput.value=volume.value;menuVolumeText.textContent=volume.value+'%';
+        for(const m of modes){const b=document.getElementById(m[0]);b.textContent=m[1];b.setAttribute('aria-pressed',String(m===selected));}
+        document.getElementById('selectedModeTitle').textContent=selected[1];document.getElementById('selectedModeInput').textContent=selected[2];
+        document.getElementById('selectedModeRule').textContent=selected[3]+(state.survivalMode?' 3回ミスで終了。':'');
+        survivalBtn.textContent=(state.survivalMode?'☑':'☐')+' サバイバル：3ミスで終了';
+        summary.textContent=selected[1]+' · '+(state.multitask?'生存時間':state.duration+'秒')+(state.survivalMode?' · サバイバル':'')+(state.movingFocus?' · 中心移動':'');
+        durations.hidden=state.multitask;document.getElementById('durationLabel').textContent=state.multitask?'時間制限なし':'プレイ時間';
+        challenge.hidden=!(state.gridShot&&state.gridMany);
+        const relevant={apmSpread:state.apmMode,focusSpeed:state.movingFocus};for(const [id,show] of Object.entries(relevant))document.getElementById(id).closest('.field').hidden=!show;
+      };
+      menu.classList.add('public-menu-shell');
+      panel.addEventListener('click',sync);panel.addEventListener('input',event=>{if(event.target!==mobileSelect)sync();});panel.addEventListener('change',sync);sync();return sync;
+    }
+
+    const refreshPublicMenu=setupPublicMenu();
     updateOptions();
     setDuration(60);
     setCursorStyle("cross");
     updateShotModeButtons();
     resetStats();
     showSafetyNotice();
+    refreshPublicMenu();
 
     if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
       window.addEventListener("load", () => {
