@@ -53,8 +53,8 @@
     .stage {
       position: fixed;
       inset: 0;
-      min-width: 320px;
-      min-height: 520px;
+      min-width: 0;
+      min-height: 0;
       overflow: hidden;
       background:
         radial-gradient(circle at center, rgba(255, 255, 255, 0.035), transparent 31%),
@@ -1455,6 +1455,54 @@
     @media(max-width:1000px){.practice-skillbar{bottom:66px}.practice-skill-slot{width:54px;height:58px}.practice-skill-icon{left:13px;top:13px}.practice-progress{bottom:128px}}
     /* Public menu: mode selection, optional settings, and records have distinct homes. */
     #controls.public-menu { width: min(1040px,100%); padding: 0; gap: 0; border-radius: 8px; background: #171a1c; box-shadow: none; backdrop-filter: none; }
+    @media(max-width:719px),(max-height:519px) {
+      .playing .topbar { grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:8px; padding:10px; }
+      .playing .brand { font-size:15px; }
+      .playing .session-meta { display:none; }
+      .playing .status { justify-self:end; font-size:13px; gap:12px; }
+      .playing .cursor-panel-toggle { top:40px; right:10px; min-height:26px; font-size:10px; padding:3px 9px; }
+      .playing .cursor-panel { top:72px; right:10px; max-height:calc(100dvh - 84px); overflow-y:auto; }
+      .playing .hud-bottom { left:10px; right:10px; bottom:8px; display:grid; grid-template-columns:minmax(0,1fr) 130px; align-items:end; gap:5px 8px; }
+      .playing .timer-track { grid-column:1/-1; grid-row:2; width:100%; height:5px; }
+      .playing .feedback { min-height:14px; justify-self:start; font-size:10px; line-height:1.3; letter-spacing:0; overflow-wrap:anywhere; }
+      .playing .audio-control { justify-self:end; min-width:0; width:130px; font-size:10px; }
+      .playing .audio-control input { width:130px; }
+      .playing .live-stats { display:none; }
+      .playing .survival-hp { bottom:68px; gap:5px; font-size:18px; }
+      .playing .release-toggle { display:none; }
+      .playing .release-panel { bottom:100px; max-height:calc(100dvh - 112px); overflow-y:auto; }
+      .playing .center-mark { transform:translate(-50%,-50%) scale(.72); }
+      .playing .fixation-ring { width:160px; height:160px; }
+      .playing .target-label.target-health { font-size:clamp(9px,calc(var(--size) * .24),18px); white-space:nowrap; }
+      .apm-key-legend { right:10px; bottom:53px; max-width:calc(100vw - 20px); padding:5px 7px; font-size:10px; }
+      .apm-key-legend .key-chip { min-width:22px; padding:3px; }
+      .stage.target-practice-ui .practice-skillbar { bottom:14px; }
+      .stage.target-practice-ui .practice-progress { top:40px; bottom:auto !important; font-size:10px !important; }
+      .stage.target-practice-ui .hud-bottom .audio-control { display:none; }
+      .stage.target-practice-ui .hud-bottom { bottom:3px; }
+      #multitaskLayer { --multi-width:calc(100vw - 20px); --multi-height:calc(100dvh - 100px); }
+      #multitaskLayer header { height:46px; gap:8px; padding:0 10px; }
+      #multitaskLayer header strong { font-size:12px; }
+      #multiScore { min-width:64px; font-size:16px; }
+      #multiPhase { font-size:10px; }
+      #multiExit { min-width:0; min-height:28px; padding:4px 8px; font-size:11px; }
+      #multiCanvas,#multiTargets { top:calc(50% + 5px); }
+      #multiIntro { padding:10px; }
+      #multiIntro h3 { font-size:13px; }
+      #multiIntro p { font-size:11px; line-height:1.5; }
+      #multiTargets .target-health { font-size:clamp(8px,calc(var(--size) * .28),18px); white-space:nowrap; }
+      #multiResult { max-height:calc(100dvh - 24px); overflow-y:auto; padding:14px; }
+    }
+    .language-control { position:absolute; top:14px; left:20px; z-index:35; display:flex; align-items:center; gap:8px; color:#d0d6d9; font-size:12px; }
+    .language-control select { max-width:160px; min-height:36px; padding:6px 10px; color:#f5f7f8; background:#202527; border:1px solid #586166; border-radius:5px; font:inherit; }
+    .language-control select:focus-visible { outline:2px solid #9ee5ff; outline-offset:3px; }
+    .stage.playing .language-control,body:has(#multitaskLayer:not([hidden])) .language-control { display:none; }
+    .stage:not(.playing)>.topbar { visibility:hidden; }
+    html:not([lang=ja]) .public-menu .mode-choices .button { overflow-wrap:anywhere; }
+    html:not([lang=ja]) .public-menu .session-setup h2 { font-size:21px; overflow-wrap:anywhere; }
+    html:not([lang=ja]) .public-menu .mode-facts { gap:6px; margin-bottom:14px; }
+    html:not([lang=ja]) .public-menu .mode-facts dd { font-size:13px; line-height:1.55; }
+    @media(max-width:420px) { .language-control { left:14px; } .language-control>span { display:none; } }
     .menu.public-menu-shell { padding:64px 20px 68px; }
     .public-menu-shell .menu-inner { width:min(1040px,100%); gap:14px; }
     .stage:has(#controls:not(.hidden)) > .topbar,
@@ -1701,9 +1749,11 @@
     </div>
     <button class="release-toggle" type="button" id="releaseNotesBtn" aria-expanded="false" aria-controls="releaseNotesPanel">更新情報</button>
     <section class="release-panel" id="releaseNotesPanel" aria-label="更新情報">
-      <h2>EYES FORGE v0.11.0</h2>
-      <small>2026.11.27</small>
+      <h2>EYES FORGE v0.12.1</h2>
+      <small>2026.11.29</small>
       <ul>
+        <li>小さいウィンドウでもプレイしやすい配置に対応。サイズ変更時もスコアやHPを引き継ぎます。</li>
+        <li>日本語・英語・韓国語・中国語（簡体字）を切り替えられます。言語の選択は保存されます。</li>
         <li>全種目でサバイバルを選択可能。3回ミスすると終了します。</li>
         <li>的の色の濃さ・大きさ・動きを設定から調整できます。</li>
         <li>APMは5から1の順に的を撃つ種目。的の広がりも調整できます。</li>
@@ -1712,6 +1762,212 @@
     </section>
   </main>
 
+  <script id="localization">
+    // Source messages remain stable; only presentation text is localized.
+    const translations = [
+      ['メニュー','Menu','메뉴','菜单'],['ASプリセット','Attack-speed preset','공격 속도 프리셋','攻速预设'],
+      ['的を常に3つ表示します。撃つとノーディレイで補充されます。','Three targets stay on screen and refill immediately after each hit.','표적 3개가 항상 표시되며 맞히면 즉시 보충됩니다.','始终显示3个目标，命中后立即补充。'],
+      ['中央の狭い3×3の配置に大きめの的を常に3つ表示。撃つと空いている枠へ即補充されます。','Three large targets in a compact 3×3 grid. Hits refill an empty cell immediately.','좁은 3×3 배치에 큰 표적 3개가 표시됩니다. 맞히면 빈 칸에 즉시 보충됩니다.','中央紧凑的3×3区域始终显示3个大目标，命中后立即补至空格。'],
+      ['80個を自由な順番で撃ちます。全部消すと次のセットへ。','Hit 80 targets in any order. Clear all to start the next set.','표적 80개를 자유롭게 맞히세요. 모두 없애면 다음 세트로 갑니다.','自由击中80个目标，清除后进入下一组。'],
+      ['4色各20個。指定色を消すと次の色へ。違う色はミス。','Four colors, 20 targets each. Clear the indicated color first. Other colors count as misses.','4색에 각 20개. 지정 색을 없애면 다음 색으로 넘어갑니다. 다른 색은 실수입니다.','4种颜色各20个，清除指定颜色后进入下一种，其他颜色算失误。'],
+      ['5から1まで数字の的を順番に撃ちます。5個を消すとすぐ次の5個が出ます。','Hit numbered targets from 5 down to 1. Clearing all five immediately starts the next set.','숫자 표적을 5부터 1까지 순서대로 맞히세요. 5개를 없애면 즉시 다음 세트가 나옵니다.','按5到1击中数字目标，清除后立即出现下一组。'],
+      ['周囲のライトと同じ色のQ・W・E・Rを押しながら5→1を撃ちます。1まで撃ち終えると次の色に切り替わります。','Hold Q/W/E/R matching the surrounding light and hit 5 → 1. The color changes after the set.','주변 조명 색에 맞는 Q/W/E/R을 누른 채 5→1을 맞히세요. 세트를 마치면 색이 바뀝니다.','按住与周围灯光对应的Q/W/E/R并依次击中5→1，完成一组后换色。'],
+      ['的・WS回避・AD位置キープ・SPACE飛行の4タスク。10秒ごとに追加され、30秒以降は4つのまま続きます。','Four tasks: targets, W/S dodging, A/D holding and Space flight. One is added every 10 seconds, capped at four.','표적·W/S 회피·A/D 위치 유지·Space 비행. 10초마다 추가되어 30초 이후 4개로 유지됩니다.','目标、W/S闪避、A/D位置保持、Space飞行，每10秒增加，30秒后保持4项。'],
+      ['最初の4タスクに加え、40秒からミニマップのレーン指定も追加される5タスク版です。','The five-task version adds minimap lane selection after 40 seconds.','40초부터 미니맵 레인 선택이 추가되는 5과제 버전입니다.','5任务版本在40秒后增加小地图路线选择。'],
+      ['水色のMOVEを右クリックしてから、Aキー→オレンジの的を左クリック。1発ごとにMOVEの右クリックが必要です。','Right-click cyan MOVE, then A → left-click the orange target. Right-click MOVE before each attack.','하늘색 MOVE 우클릭 후 A → 주황 표적 좌클릭. 매 공격 전에 MOVE 우클릭이 필요합니다.','右键点击青色MOVE，再A→左键点击橙色目标，每次攻击前需右键点击MOVE。'],
+      ['短時間で軽く試すモードです。初回やウォームアップ向きです。','A short session for a first try or warm-up.','처음 시작하거나 준비 운동하기 좋은 짧은 세션입니다.','适合初次尝试或热身的短时训练。'],
+      ['標準的な長さです。集中を保ちながらスコアを伸ばしやすい設定です。','A standard session length for focused score practice.','집중해서 점수를 올리기 좋은 표준 길이입니다.','适合集中练习得分的标准时长。'],
+      ['長めの持久トレーニングです。疲労が強い場合は無理せず短いモードにしてください。','A longer session. Choose a shorter duration if you feel tired.','긴 세션입니다. 피곤하면 무리하지 말고 짧게 설정하세요.','较长的训练。疲劳时请缩短时长，勿勉强。'],
+      ['どの種目にも追加できる設定です。3回ミスするとゲームオーバー。マルチタスクの失敗も1HPずつ減ります。','Add to any mode. Three misses end the game; each multitask failure costs 1 HP.','어떤 종목에도 추가 가능. 3회 실수 시 종료되며 멀티태스크 실패도 HP 1을 잃습니다.','可用于所有模式，失误3次结束，多任务每次失败也扣1HP。'],
+      ['80個撃つと次のラウンドへ。選択した秒数から毎回2秒短縮（最短5秒）。時間切れまで無限に続きます。','Clear 80 targets to advance. Each round is 2 seconds shorter, down to 5 seconds. Continues until timeout.','80개를 맞히면 다음 라운드. 매번 2초 단축되어 최소 5초가 되며 시간 초과까지 계속됩니다.','击中80个后进入下一回合，每回合缩短2秒，最短5秒，直到超时。'],
+      ['通常攻撃の練習用近似。攻撃間隔の20%が溜め時間で、その間のMOVEは攻撃をキャンセルします。Q・ルーン・装備固有効果は再現しません。','An approximate attack model: windup is 20% of the interval. Moving during windup cancels. Q, runes and item effects are not simulated.','공격 연습용 근사 모델. 간격의 20%가 준비 시간이며 이때 MOVE는 공격을 취소합니다. Q·룬·아이템 효과는 재현하지 않습니다.','普攻练习近似模型：前摇为攻击间隔的20%，此时MOVE会取消攻击。不模拟Q、符文或装备效果。'],
+      ['的の補充テンポなどが上がります。エイムよりも視野への負荷が増えます。','Increases target refill pace and visual load.','표적 보충 속도와 시각적 부담을 높입니다.','提高目标补充节奏和视觉负荷。'],
+      ['的の色の濃さを調整します。薄くすると周辺視野で捉える難度が上がります。','Adjust target color intensity. Fainter targets are harder to notice peripherally.','표적 색 농도를 조절합니다. 옅을수록 주변 시야로 찾기 어려워집니다.','调整目标颜色浓度，越淡越难在周边视野中发现。'],
+      ['的の大きさを調整します。大きめにするとエイムより視野認識の練習に寄せられます。','Adjust target size. Larger targets emphasize visual recognition over precise aiming.','표적 크기를 조절합니다. 크면 정밀 조준보다 시각 인식에 집중하기 쉽습니다.','调整目标大小。较大的目标更侧重视觉识别而非精细瞄准。'],
+      ['通常・GridShot・APM・Survivalの的を動かします。3×3・Attack Move・マルチタスクには適用しません。','Moves targets in Basic, GridShot, APM and Survival. Not used in 3×3, Attack Move or Multitask.','기본·GridShot·APM·Survival의 표적 이동. 3×3·Attack Move·Multitask에는 적용되지 않습니다.','让基本、GridShot、APM和生存模式的目标移动。不用于3×3、Attack Move或Multitask。'],
+      ['中心視野の近くに的が出にくくなります。広げるほど周辺視野を使います。','Keeps targets farther from the center. A wider zone uses more peripheral vision.','표적이 중앙 가까이에 나타나지 않게 합니다. 넓을수록 주변 시야를 더 사용합니다.','减少中央附近的目标，范围越宽越需要周边视野。'],
+      ['APMモードの数字的が中心からどこまで散らばるかを調整します。狭めるほど数字を認識しやすくなります。','Adjust how far APM numbers spread from the center. Narrower layouts are easier to read.','APM 숫자의 분산 범위를 조절합니다. 좁을수록 읽기 쉽습니다.','调整APM数字离中心的分布范围，越窄越容易识别。'],
+      ['中心移動ONのときだけ効きます。速すぎると疲れやすいので少しずつ上げてください。','Only affects moving focus. Increase gradually; high speeds can be tiring.','중심 이동 ON일 때만 적용됩니다. 피로할 수 있으니 조금씩 높이세요.','仅在中心移动开启时生效，请逐步提高速度，过快易疲劳。'],
+      ['中心のレティクルがゆっくり動きます。追視と周辺視野を同時に使う高負荷モードです。','Moves the central reticle. Tracking it while noticing peripheral targets adds visual load.','중앙 조준점이 움직입니다. 추적과 주변 시야를 동시에 사용해 부담이 커집니다.','中央准星会移动，同时追视与观察周边目标会增加负荷。'],
+      ['背景の刺激を少し抑えます。視覚ノイズを減らしたいときに使います。','Reduces background stimulation and visual noise.','배경 자극과 시각적 잡음을 줄입니다.','减少背景刺激和视觉干扰。'],
+      ['効果音のON/OFFです。音量は画面下のVOLで調整できます。','Turn sound effects on or off. Volume is adjustable in Settings or the in-game VOL control.','효과음을 켜거나 끕니다. 설정 또는 게임 중 VOL로 볼륨을 조절하세요.','开启或关闭音效，在设置或游戏内VOL处调整音量。'],
+      ['選んだ設定でトレーニングを開始します。','Start training with the selected settings.','선택한 설정으로 트레이닝을 시작합니다.','使用所选设置开始训练。'],
+      ['周辺視野','Peripheral Vision','주변 시야','周边视野'],
+      ['視覚・判断・操作のトレーニング','Visual, decision-making and control training','시각·판단·조작 트레이닝','视觉、判断与操作训练'],
+      ['トレーニング設定','Training settings','트레이닝 설정','训练设置'],
+      ['トレーニング開始','Start training','트레이닝 시작','开始训练'],
+      ['トレーニング','Training','트레이닝','训练'],
+      ['このブラウザの記録','Records on this browser','이 브라우저의 기록','此浏览器中的记录'],
+      ['設定','Settings','설정','设置'],['記録','Records','기록','记录'],
+      ['種目を選ぶ','Choose a mode','종목 선택','选择模式'],
+      ['視覚・クリック','Vision & clicking','시각·클릭','视觉与点击'],
+      ['判断・キー操作','Decisions & keys','판단·키 조작','判断与按键'],
+      ['操作・タイミング','Control & timing','조작·타이밍','操作与时机'],
+      ['操作','Controls','조작','操作'],['ルール','Rules','규칙','规则'],
+      ['プレイ時間','Duration','플레이 시간','时长'],['時間制限なし','No time limit','시간 제한 없음','无时间限制'],
+      ['生存時間','Survival time','생존 시간','生存时间'],
+      ['サバイバル：3ミスで終了','Survival: 3 misses end the game','서바이벌: 3회 실수 시 종료','生存：失误3次结束'],
+      ['サバイバル','Survival','서바이벌','生存模式'],
+      ['中央を見ながら、現れた的をクリック。','Keep looking at the center and click the targets.','중앙을 보면서 나타나는 표적을 클릭하세요.','注视中央，点击出现的目标。'],
+      ['的を撃てた数がスコア。','Each successful hit adds to your score.','표적을 맞힌 횟수가 점수입니다.','每次命中都会增加得分。'],
+      ['3つの的を自由な順番でクリック。','Click the three targets in any order.','표적 3개를 원하는 순서로 클릭하세요.','按任意顺序点击3个目标。'],
+      ['撃つとすぐに次の的を補充。','A new target appears immediately after each hit.','맞히면 새 표적이 즉시 나타납니다.','命中后立即补充新目标。'],
+      ['中央の3×3の範囲で的をクリック。','Click targets within the central 3×3 grid.','중앙의 3×3 영역에서 표적을 클릭하세요.','点击中央3×3区域内的目标。'],
+      ['大きめの的を常に3つ表示。','Three large targets stay on screen.','큰 표적 3개가 항상 표시됩니다.','始终显示3个较大的目标。'],
+      ['80個の的を自由な順番でクリック。','Click 80 targets in any order.','표적 80개를 원하는 순서로 클릭하세요.','按任意顺序点击80个目标。'],
+      ['すべて撃つと次のセットへ。','Clear all targets to begin the next set.','모두 맞히면 다음 세트로 넘어갑니다.','清除全部目标后进入下一组。'],
+      ['指定された色の的だけをクリック。','Click only targets of the indicated color.','지정된 색의 표적만 클릭하세요.','只点击指定颜色的目标。'],
+      ['1色を撃ちきると次の色へ。','Clear one color to move to the next.','한 색을 모두 맞히면 다음 색으로 바뀝니다.','清除一种颜色后切换至下一种。'],
+      ['数字の的を5 → 1の順にクリック。','Click numbered targets from 5 down to 1.','숫자 표적을 5 → 1 순서로 클릭하세요.','按5 → 1的顺序点击数字目标。'],
+      ['5個撃つたびに次のセットへ。','Every five hits starts a new set.','5개를 맞힐 때마다 다음 세트가 시작됩니다.','每命中5个目标就开始新一组。'],
+      ['ライトの色に対応するQ/W/E/Rを押しながら、5 → 1をクリック。','Hold the Q/W/E/R key matching the light color and click 5 → 1.','조명 색에 맞는 Q/W/E/R을 누른 채 5 → 1을 클릭하세요.','按住与灯光颜色对应的Q/W/E/R，再按5 → 1点击。'],
+      ['キーと色の対応はプレイ中の端に表示。','The color-to-key guide stays at the edge during play.','플레이 중 화면 가장자리에 색과 키 안내가 표시됩니다.','游戏时屏幕边缘会显示颜色与按键对应表。'],
+      ['クリック・W/S・A/D・Space。','Click, W/S, A/D and Space.','클릭·W/S·A/D·Space.','点击、W/S、A/D、Space。'],
+      ['10秒ごとに課題が増加。生存秒数がスコア。','A task is added every 10 seconds. Score is time survived.','10초마다 과제가 추가됩니다. 생존 시간이 점수입니다.','每10秒增加一项任务，以生存秒数计分。'],
+      ['4つの課題にミニマップのクリックを追加。','Adds minimap clicks to the four tasks.','4가지 과제에 미니맵 클릭이 추가됩니다.','在4项任务之外增加小地图点击。'],
+      ['40秒後に5つ目の課題が開始。','The fifth task begins after 40 seconds.','40초 후 다섯 번째 과제가 시작됩니다.','40秒后开始第5项任务。'],
+      ['MOVEを右クリック → A → 的を左クリック。','Right-click MOVE → A → left-click the target.','MOVE 우클릭 → A → 표적 좌클릭.','右键点击MOVE → A → 左键点击目标。'],
+      ['攻撃の間に移動を挟む練習。','Practice moving between attacks.','공격 사이에 이동하는 연습입니다.','练习在攻击之间穿插移动。'],
+      ['右クリックで移動・攻撃。A → 左クリックでも攻撃。Qでスキル。','Right-click to move or attack. A → left-click also attacks. Q casts a skill.','우클릭으로 이동·공격. A → 좌클릭도 공격. Q로 스킬 사용.','右键移动或攻击，也可A → 左键攻击，Q施放技能。'],
+      ['動く金色の的を狙う。W/E/Rは成功回数で解放。','Aim at the moving gold target. Successful combos unlock W/E/R.','움직이는 금색 표적을 노리세요. 성공 횟수에 따라 W/E/R이 해금됩니다.','瞄准移动的金色目标，成功连招可解锁W/E/R。'],
+      ['3回ミスで終了。','Three misses end the game.','3회 실수하면 종료됩니다.','失误3次后结束。'],
+      ['Training Notice','Training Notice','훈련 전 주의사항','训练须知'],
+      ['このツールは、設定を上げるほど目、頭、首や肩まわりに強い負荷がかかる場合があります。','Higher settings may place greater strain on your eyes, head, neck and shoulders.','설정을 높일수록 눈, 머리, 목과 어깨에 부담이 커질 수 있습니다.','提高设置可能增加眼睛、头部、颈部和肩部的负担。'],
+      ['気分の悪さ、目の痛み、頭痛、めまい、吐き気、違和感が出たらすぐに中止してください。','Stop immediately if you feel unwell, eye pain, headache, dizziness, nausea or discomfort.','불쾌감, 눈 통증, 두통, 어지럼, 메스꺼움 등 이상이 느껴지면 즉시 중단하세요.','如出现不适、眼痛、头痛、头晕或恶心，请立即停止。'],
+      ['最初は短時間、低めの速度、通常モードから始めてください。','Start with short sessions, low speed and the basic mode.','처음에는 짧은 시간, 낮은 속도, 기본 모드로 시작하세요.','请先从短时间、低速度和基本模式开始。'],
+      ['中心移動、GridShot、APMを組み合わせる場合は、こまめに休憩を入れてください。','Take frequent breaks when combining moving focus, GridShot or APM.','중심 이동, GridShot, APM을 조합할 때는 자주 쉬어 주세요.','组合中心移动、GridShot或APM时，请经常休息。'],
+      ['確認して始める','I understand — continue','확인 후 시작','我已了解，继续'],
+      ['難易度','Difficulty','난이도','难度'],['的の色','Target color','표적 색','目标颜色'],
+      ['的の大きさ','Target size','표적 크기','目标大小'],['的の移動','Target motion','표적 이동','目标移动'],
+      ['中央除外範囲','Central exclusion zone','중앙 제외 영역','中央排除区域'],
+      ['APM散らばり','APM spread','APM 분산 범위','APM分布范围'],
+      ['中心移動速度','Focus movement speed','중심 이동 속도','中心移动速度'],
+      ['効果音の音量','Sound volume','효과음 볼륨','音效音量'],
+      ['中心移動','Moving focus','중심 이동','中心移动'],['集中モード','Calm background','배경 자극 줄이기','低干扰背景'],
+      ['かなり遅い','Very slow','매우 느림','很慢'],['遅い','Slow','느림','慢'],['ゆっくり','Relaxed','천천히','缓慢'],
+      ['やさしい','Easy','쉬움','简单'],['標準','Standard','표준','标准'],['少し速い','Slightly fast','조금 빠름','稍快'],
+      ['かなり速い','Very fast','매우 빠름','很快'],['速め','Brisk','빠르게','较快'],['速い','Fast','빠름','快'],
+      ['超高速','Ultra fast','초고속','超高速'],['高速','High speed','고속','高速'],['反射','Reflex','반사','反应'],['限界','Extreme','극한','极限'],
+      ['狭め','Narrow','좁게','较窄'],['広め','Wide','넓게','较宽'],['かなり広め','Very wide','매우 넓게','很宽'],['最大','Maximum','최대','最大'],
+      ['チャレンジ','Challenge','챌린지','挑战'],['マップ','Attack type','공격 유형','攻击类型'],
+      ['メレー','Melee','근접','近战'],['レンジド','Ranged','원거리','远程'],
+      ['Lv1相当','Level 1 equivalent','1레벨 기준','1级参考值'],['Lv18相当・追加ASなし','Level 18, no bonus AS','18레벨·추가 AS 없음','18级，无额外攻速'],['カスタム','Custom','사용자 지정','自定义'],
+      ['Sound ON','Sound ON','소리 ON','音效 ON'],['Sound OFF','Sound OFF','소리 OFF','音效 OFF'],
+      ['Cursor','Cursor','커서','光标'],['Cross','Cross','십자','十字'],['Dot','Dot','점','圆点'],['Ring','Ring','원형','圆环'],['Bright','Bright','밝게','高亮'],
+      ['サイドボタン無効','Block mouse side buttons','마우스 측면 버튼 차단','禁用鼠标侧键'],
+      ['Close','Close','닫기','关闭'],['閉じる','Close','닫기','关闭'],
+      ['更新情報','Updates','업데이트','更新内容'],
+      ['小さいウィンドウでもプレイしやすい配置に対応。サイズ変更時もスコアやHPを引き継ぎます。','Compact layouts support smaller windows. Resizing keeps your score and HP.','작은 창에서도 플레이하기 쉬운 배치를 지원합니다. 크기를 바꿔도 점수와 HP는 유지됩니다.','支持适合小窗口的布局，调整窗口大小时保留得分和HP。'],
+      ['日本語・英語・韓国語・中国語（簡体字）を切り替えられます。言語の選択は保存されます。','Switch between Japanese, English, Korean and Simplified Chinese. Your language choice is saved.','일본어·영어·한국어·중국어 간체를 선택할 수 있습니다. 언어 선택은 저장됩니다.','可切换日语、英语、韩语和简体中文，所选语言会保存。'],
+      ['全種目でサバイバルを選択可能。3回ミスすると終了します。','Survival can be added to any mode. Three misses end the game.','모든 종목에 서바이벌을 추가할 수 있습니다. 3회 실수하면 종료됩니다.','所有模式都可启用生存规则，失误3次结束。'],
+      ['的の色の濃さ・大きさ・動きを設定から調整できます。','Adjust target color intensity, size and motion in Settings.','설정에서 표적의 색 농도·크기·움직임을 조절할 수 있습니다.','可在设置中调整目标颜色浓度、大小与移动。'],
+      ['APMは5から1の順に的を撃つ種目。的の広がりも調整できます。','APM targets are hit from 5 down to 1. Their spread is adjustable.','APM은 5부터 1까지 순서대로 맞히는 종목입니다. 분산 범위도 조절할 수 있습니다.','APM按5到1的顺序击中目标，也可调整分布范围。'],
+      ['Game Over','Game Over','게임 오버','游戏结束'],['GAME OVER','GAME OVER','게임 오버','游戏结束'],
+      ['Training Complete','Training Complete','트레이닝 완료','训练完成'],['Score','Score','점수','得分'],['SCORE','SCORE','점수','得分'],
+      ['Accuracy','Accuracy','명중률','命中率'],['Best Combo','Best Combo','최고 콤보','最高连击'],['Avg Reaction','Avg Reaction','평균 반응 시간','平均反应时间'],
+      ['Retry','Retry','다시 도전','重试'],['Menu','Menu','메뉴','菜单'],['No Records','No records yet','아직 기록이 없습니다','暂无记录'],
+      ['Ranking','Ranking','순위','排行'],['通常','Basic','기본','基本'],['終了','Exit','종료','退出'],['続ける','Continue','계속','继续'],
+      ['TARGET / クリック','TARGET / Click','표적 / 클릭','目标 / 点击'],['DODGE / W・S','DODGE / W · S','회피 / W · S','闪避 / W · S'],
+      ['HOLD / A・D','HOLD / A · D','위치 유지 / A · D','保持位置 / A · D'],['FLOAT / スペース','FLIGHT / Space','비행 / Space','飞行 / Space'],
+      ['MINIMAP / クリック','MINIMAP / Click','미니맵 / 클릭','小地图 / 点击'],
+      ['的を2回クリックして壊します。各的は10秒以内。空振りは失敗になりません。','Click each target twice within 10 seconds. Empty clicks do not count as failures.','각 표적을 10초 안에 2번 클릭하세요. 빈 곳 클릭은 실패가 아닙니다.','在10秒内点击每个目标两次，空点不算失败。'],
+      ['Wで上、Sで下に移動。予告線のあとに右から来る弾を避けます。被弾すると終了です。','W moves up, S moves down. Dodge shots from the right after their warning lines. A hit ends the game.','W로 위, S로 아래로 이동합니다. 예고선 후 오른쪽에서 오는 탄을 피하세요. 맞으면 종료됩니다.','W向上、S向下。躲避预警线后从右侧射来的弹丸，中弹即结束。'],
+      ['Aで左、Dで右に移動。緑の範囲で連続1秒キープすると次の位置へ。10秒以内に達成してください。','Move left with A, right with D. Stay in the green zone for 1 continuous second within 10 seconds.','A로 왼쪽, D로 오른쪽 이동. 10초 안에 초록 영역에서 연속 1초를 유지하세요.','A向左、D向右。在10秒内于绿色区域连续保持1秒。'],
+      ['スペース長押しで上昇、離すとゆっくり下降。右から来る赤い障害物を避けます。床・天井に触れても大丈夫です。','Hold Space to rise, release to descend slowly. Avoid red obstacles from the right. Floor and ceiling contact is safe.','Space를 누르면 상승, 놓으면 천천히 하강합니다. 오른쪽에서 오는 빨간 장애물을 피하세요. 바닥·천장 접촉은 안전합니다.','按住Space上升，松开缓慢下降。躲避右侧红色障碍物，接触地面和天花板不会失败。'],
+      ['指定されたTOP・MID・BOTの道を6秒以内にクリック。違うレーンや時間切れで終了です。','Click the requested TOP, MID or BOT lane within 6 seconds. A wrong lane or timeout ends the game.','6초 안에 지정된 TOP·MID·BOT 경로를 클릭하세요. 오답이나 시간 초과 시 종료됩니다.','在6秒内点击指定的TOP、MID或BOT路线。选错或超时即结束。'],
+      ['的を2回クリックして壊します。各的は10秒以内。空振り・時間切れは1HP減少。','Click each target twice within 10 seconds. Empty clicks or timeout cost 1 HP.','10초 안에 표적을 2번 클릭하세요. 빈 곳 클릭·시간 초과는 HP 1 감소.','10秒内点击每个目标两次。空点或超时扣1HP。'],
+      ['Wで上、Sで下に移動。右から来る弾に当たると1HP減少。','W moves up, S moves down. Getting hit costs 1 HP.','W로 위, S로 아래 이동. 탄에 맞으면 HP 1 감소.','W向上、S向下，中弹扣1HP。'],
+      ['A・Dで緑の範囲へ移動し、1秒キープ。10秒以内に達成できないと1HP減少。','Use A/D to stay in the green zone for 1 second. Failure within 10 seconds costs 1 HP.','A/D로 초록 영역에서 1초 유지. 10초 내 달성하지 못하면 HP 1 감소.','用A/D进入绿色区域并保持1秒，10秒内未完成扣1HP。'],
+      ['スペース長押しで上昇、離すと下降。赤い障害物に当たると1HP減少。','Hold Space to rise, release to descend. Red obstacle collisions cost 1 HP.','Space를 누르면 상승, 놓으면 하강. 빨간 장애물에 부딪히면 HP 1 감소.','按住Space上升，松开下降。撞到红色障碍物扣1HP。'],
+      ['指定されたレーンを6秒以内にクリック。間違いや時間切れは1HP減少。','Click the requested lane within 6 seconds. Mistakes or timeout cost 1 HP.','6초 내 지정 레인 클릭. 오답·시간 초과는 HP 1 감소.','6秒内点击指定路线，选错或超时扣1HP。'],
+      ['3回ミスで終了です。','Three misses end the game.','3회 실수하면 종료됩니다.','失误3次结束。'],
+      ['説明中は全タスクとスコアを停止しています。','All tasks and the score are paused during instructions.','설명 중에는 모든 과제와 점수가 일시 정지됩니다.','说明期间所有任务和计分均暂停。'],
+      ['TARGET / 的の制限時間切れ','TARGET / Time limit exceeded','표적 / 시간 초과','目标 / 超时'],
+      ['DODGE / スキルに被弾','DODGE / Hit by a shot','회피 / 피격','闪避 / 中弹'],
+      ['HOLD / 指定位置の時間切れ','HOLD / Position task timed out','위치 유지 / 시간 초과','保持位置 / 超时'],
+      ['FLIGHT / 障害物に衝突','FLIGHT / Obstacle collision','비행 / 장애물 충돌','飞行 / 撞到障碍物'],
+      ['MAP / レーン指定の時間切れ','MAP / Lane task timed out','미니맵 / 시간 초과','地图 / 超时'],
+      ['MAP / 指定と違うレーン','MAP / Wrong lane','미니맵 / 잘못된 레인','地图 / 路线错误'],
+      ['TARGET / 空振り','TARGET / Empty click','표적 / 빗나감','目标 / 空点'],
+      ['青','Blue','파랑','蓝色'],['ピンク','Pink','분홍','粉色'],['黄','Yellow','노랑','黄色'],['緑','Green','초록','绿色'],['オレンジ','Orange','주황','橙色'],
+      ['を押しながらクリック','Hold this key while clicking','키를 누른 채 클릭','按住此键点击'],
+      ['の的',' target',' 표적','目标'],['的 残り','Target HP: ','표적 남은 HP: ','目标剩余HP：'],['残りHP','HP remaining','남은 HP','剩余HP'],['残り','Remaining ','남은 ','剩余'],
+      ['的','Target','표적','目标'],['未解放','Locked','잠김','未解锁'],['使用可能','Ready','사용 가능','可用'],['解放','unlocked','해금','已解锁'],
+      ['直線スキル','Line skill','직선 스킬','直线技能'],['周囲への波動','Nearby pulse','주변 파동','周围波动'],['ダッシュ攻撃','Dash attack','돌진 공격','突进攻击'],['広範囲攻撃','Wide-area attack','광역 공격','大范围攻击'],
+      ['MOVE不可 / 発射待ち','Do not move / winding up','이동 불가 / 발사 대기','请勿移动 / 等待发射'],
+      ['予約中 / MOVEで取消','Queued / MOVE cancels','예약 중 / MOVE로 취소','已排队 / MOVE取消'],
+      ['AA 溜め中','AA windup','AA 준비 중','普攻前摇'],['AA / 溜め中','AA / Windup','AA / 준비 중','AA / 前摇'],
+      ['AA READY / MOVE待ち','AA READY / Move first','AA 준비 / 이동 필요','普攻就绪 / 请先移动'],
+      ['MOVE待ち','Move first','이동 필요','请先移动'],['A 待機','Press A','A 입력 대기','等待A键'],
+      ['早押し / 予約中','Early / Queued','빠른 입력 / 예약 중','过早 / 已排队'],['早押し /','Early /','빠른 입력 /','过早 /'],
+      ['ms待ち','ms wait','ms 대기','ms等待'],['次のAA','Next AA','다음 AA','下次普攻'],
+      ['予約取消','Queue cancelled','예약 취소','已取消排队'],['発射 / MOVE OK','Released / MOVE OK','발사 / 이동 가능','已发射 / 可以移动'],['予約','Queued','예약','排队'],
+      ['全種目Survival','Survival for all modes','모든 종목 서바이벌','全模式生存规则'],
+      ['HIT','HIT','명중','命中'],['MISS','MISS','실수','失误'],['WIDE SHOT','MISSED','빗나감','未命中'],
+      ['WAIT FOR TARGET','WAIT FOR TARGET','표적 대기','等待目标'],['TARGET DOWN','TARGET DOWN','표적 격파','目标击破'],
+      ['OUT OF RANGE','OUT OF RANGE','사거리 밖','超出射程'],['NEXT SET','NEXT SET','다음 세트','下一组'],
+      ['EARLY','EARLY','너무 빠름','过早'],['LATE','LATE','너무 늦음','过晚'],['CANCEL','CANCEL','취소','取消'],
+      ['PERIPHERAL FOCUS','PERIPHERAL FOCUS','주변 시야 집중','周边视觉专注'],
+      ['TIME','TIME','시간','时间'],['ACC','ACC','명중률','命中率'],['COMBO','COMBO','콤보','连击'],['AVG','AVG','평균','平均'],['VOL','VOL','음량','音量'],
+      ['QUEUED','QUEUED','예약 중','已排队'],['WINDUP','WINDUP','공격 준비','前摇'],['COOLDOWN','COOLDOWN','재사용 대기','冷却'],
+      ['READY','READY','준비','就绪'],['WAIT','WAIT','대기','等待'],['FIRST','FIRST','먼저','优先'],['NEXT','NEXT','다음','下一个'],
+      ['CRITICAL','CRITICAL','크리티컬','完美连招'],['BONUS','BONUS','보너스','奖励'],['PENALTY','PENALTY','감점','扣分'],
+      ['UNLOCK','UNLOCK','해금','解锁'],['CAST','CAST','시전','施放'],['Time Up','Time Up','시간 종료','时间到'],['Round','Round','라운드','回合'],['ROUND','ROUND','라운드','回合'],
+      ['TASKS','TASKS','과제','任务'],['BEST','BEST','최고','最佳'],['TARGET','TARGET','표적','目标'],
+      ['DODGE','DODGE','회피','闪避'],['HOLD','HOLD','유지','保持'],['FLOAT','FLIGHT','비행','飞行'],['MINIMAP','MINIMAP','미니맵','小地图'],['AIRBORNE','AIRBORNE','비행 중','飞行中'],['CLEAR','CLEAR','완료','完成'],
+      ['ゲームメニュー','Game menu','게임 메뉴','游戏菜单'],['ゲーム設定','Game settings','게임 설정','游戏设置'],['時間モード','Session duration','플레이 시간','游戏时长'],
+      ['注意事項','Training notice','주의사항','注意事项'],['ランキング','Local ranking','로컬 순위','本地排行'],['結果ランキング','Result ranking','결과 순위','结果排行'],['結果','Results','결과','结果'],
+      ['周辺視野トレーニングゲーム','Peripheral vision training game','주변 시야 트레이닝 게임','周边视野训练游戏'],
+      ['カーソル照準','Cursor reticle','커서 조준점','光标准星'],['攻撃状態','Attack state','공격 상태','攻击状态'],['移動エリア','Movement zone','이동 영역','移动区域'],
+      ['ライトの色と押し続けるキー','Light colors and keys to hold','조명 색과 누를 키','灯光颜色与需按住的键'],
+      ['スキルのクールダウン','Skill cooldowns','스킬 재사용 대기시간','技能冷却时间'],['Target Select 練習フィールド','Target Select practice field','Target Select 연습 필드','Target Select练习区域'],
+      ['的・WASD回避・浮遊・ミニマップの同時操作','Targets, dodging, flight and minimap tasks','표적·회피·비행·미니맵 동시 조작','同时操作目标、闪避、飞行和小地图']
+    ];
+    const localeColumns = {en:1,ko:2,'zh-CN':3};
+    let currentLocale='ja';
+    const translationCache=new Map();
+    const renderedSources=new Map();
+    const sourceMessages=new Map(translations.map(row=>[row[0],row]));
+    const escapeMessage=value=>value.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+    const messagePattern=new RegExp(translations.map(row=>row[0]).sort((a,b)=>b.length-a.length).map(key=>/^[\x20-\x7e]+$/.test(key)?'\\b'+escapeMessage(key)+'\\b':escapeMessage(key)).join('|'),'g');
+    function i18n(value) {
+      if(currentLocale==='ja'||typeof value!=='string'||!value)return value;
+      if(renderedSources.has(value))return value;
+      if(translationCache.has(value))return translationCache.get(value);
+      const column=localeColumns[currentLocale];
+      const result=value.replace(messagePattern,match=>sourceMessages.get(match)[column])
+        .replace(/(\d+(?:\.\d+)?)秒/g,(_,n)=>n+({en:' s',ko:'초','zh-CN':'秒'}[currentLocale]));
+      if(translationCache.size>=1024)translationCache.clear();
+      if(result!==value){if(renderedSources.size>=8192)renderedSources.delete(renderedSources.keys().next().value);renderedSources.set(result,value);}
+      translationCache.set(value,result);return result;
+    }
+    function initLocalization(refresh) {
+      const control=document.createElement('label');control.className='language-control';
+      control.innerHTML='<span>Language</span><select id="languageSelect" aria-label="Language"><option value="ja">日本語</option><option value="en">English</option><option value="ko">한국어</option><option value="zh-CN">简体中文</option></select>';
+      document.getElementById('stage').append(control);
+      const select=control.querySelector('select');
+      const choose=language=>{
+        const records=[];
+        const source=value=>renderedSources.get(value)||value;
+        const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:node=>node.parentElement.closest('script,style,.language-control')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
+        while(walker.nextNode()){const node=walker.currentNode;if(node.nodeValue.trim())records.push({node,source:source(node.nodeValue)});}
+        for(const node of document.querySelectorAll('[aria-label],[title],[data-help],optgroup[label]')){
+          if(node.closest('.language-control'))continue;
+          for(const attr of ['aria-label','title','data-help','label'])if(node.hasAttribute(attr))records.push({node,attr,source:source(node.getAttribute(attr))});
+        }
+        currentLocale=language==='ja'||Object.hasOwn(localeColumns,language)?language:'ja';translationCache.clear();
+        renderedSources.clear();
+        document.documentElement.lang=currentLocale;select.value=currentLocale;
+        for(const record of records){if(!record.node.isConnected)continue;if(record.attr)record.node.setAttribute(record.attr,i18n(record.source));else record.node.nodeValue=i18n(record.source);}
+        refresh();
+      };
+      select.addEventListener('change',()=>{choose(select.value);try{localStorage.setItem('eyesforge.language.v1',currentLocale);}catch{}});
+      let saved;try{saved=localStorage.getItem('eyesforge.language.v1');}catch{}
+      const browserLanguage=(navigator.languages||[navigator.language]).find(value=>/^(ja|en|ko|zh)(-|$)/i.test(value))||'ja';
+      const detected=/^zh/i.test(browserLanguage)?'zh-CN':browserLanguage.slice(0,2).toLowerCase();
+      choose(saved==='ja'||Object.hasOwn(localeColumns,saved)?saved:detected);
+    }
+  </script>
   <script>
     const stage = document.getElementById("stage");
     const menu = document.getElementById("menu");
@@ -1860,13 +2116,13 @@
     };
 
     function updateOptions() {
-      difficultyText.textContent = difficultyLabels[Number(difficulty.value) - 1];
-      focusSpeedText.textContent = focusSpeedLabels[Number(focusSpeed.value) - 1];
+      difficultyText.textContent = i18n(difficultyLabels[Number(difficulty.value) - 1]);
+      focusSpeedText.textContent = i18n(focusSpeedLabels[Number(focusSpeed.value) - 1]);
       state.volume = Number(volume.value) / 100;
-      volumeText.textContent = `${volume.value}%`;
+      volumeText.textContent = i18n(`${volume.value}%`);
       const tone = Number(targetTone.value) / 100;
       state.targetTone = tone;
-      targetToneText.textContent = `${targetTone.value}%`;
+      targetToneText.textContent = i18n(`${targetTone.value}%`);
       stage.style.setProperty("--target-opacity", (0.45 + tone * 0.55).toFixed(2));
       stage.style.setProperty("--target-saturation", (0.22 + tone * 0.78).toFixed(2));
       stage.style.setProperty("--target-brightness", (0.84 + tone * 0.16).toFixed(2));
@@ -1874,17 +2130,17 @@
       stage.style.setProperty("--target-glow-soft", (0.03 + tone * 0.09).toFixed(2));
       const sizePercent = Number(targetSize.value);
       state.targetSizeScale = sizePercent / 100;
-      targetSizeText.textContent = sizePercent === 100 ? "標準" : `${sizePercent}%`;
+      targetSizeText.textContent = i18n(sizePercent === 100 ? "標準" : `${sizePercent}%`);
       const zone = Number(deadzone.value);
       const label = deadzoneLabels.find(([limit]) => zone <= limit)?.[1] || "最大";
-      deadzoneText.textContent = label;
+      deadzoneText.textContent = i18n(label);
       const spread = Number(apmSpread.value);
-      apmSpreadText.textContent = apmSpreadLabels.find(([limit]) => spread <= limit)?.[1] || "最大";
+      apmSpreadText.textContent = i18n(apmSpreadLabels.find(([limit]) => spread <= limit)?.[1] || "最大");
       renderRanking();
     }
 
     function showModeHelp(text) {
-      modeHelp.textContent = text;
+      modeHelp.textContent = i18n(text);
       modeHelp.classList.add("show");
     }
 
@@ -2137,19 +2393,19 @@
       const rankings = readRankings();
       const displayDuration = list?.[0]?.duration || duration;
       const rows = list || rankings[eventKey(displayDuration)] || [];
-      targetTitle.textContent = `${rankingLabel(displayDuration)} Ranking`;
+      targetTitle.textContent = i18n(`${rankingLabel(displayDuration)} Ranking`);
       targetList.innerHTML = "";
       if (!rows.length) {
         const empty = document.createElement("li");
         empty.className = "ranking-empty";
-        empty.textContent = "No Records";
+        empty.textContent = i18n("No Records");
         targetList.appendChild(empty);
         return;
       }
       rows.forEach((row, index) => {
         const item = document.createElement("li");
         item.innerHTML = `<span>#${index + 1}</span><strong>${row.score}</strong><span>${row.accuracy}%</span><span>${row.reaction}ms</span>`;
-        item.title = `${row.date} / ${row.difficulty} / ${row.focusSpeed}`;
+        item.title = i18n(`${row.date} / ${row.difficulty} / ${row.focusSpeed}`);
         targetList.appendChild(item);
       });
     }
@@ -2160,7 +2416,7 @@
       if (!state.playing) {
         state.sessionDuration = seconds;
       }
-      timeEl.textContent = seconds;
+      timeEl.textContent = i18n(seconds);
       document.querySelectorAll("[data-duration]").forEach((button) => {
         button.setAttribute("aria-pressed", String(Number(button.dataset.duration) === seconds));
       });
@@ -2184,11 +2440,11 @@
       state.apmStartedAt = 0;
       state.survivalMisses = 0;
       syncScoreLabels();
-      scoreEl.textContent = "0";
-      timeEl.textContent = state.duration;
-      accuracyEl.textContent = "100%";
-      comboEl.textContent = "0";
-      reactionEl.textContent = "0ms";
+      scoreEl.textContent = i18n("0");
+      timeEl.textContent = i18n(state.duration);
+      accuracyEl.textContent = i18n("100%");
+      comboEl.textContent = i18n("0");
+      reactionEl.textContent = i18n("0ms");
       updateSurvivalHud();
       timerFill.style.transform = "scaleX(1)";
       feedback.classList.remove("show");
@@ -2216,15 +2472,15 @@
 
     function showFeedback(text, good = true) {
       clearTimeout(state.feedbackTimer);
-      feedback.textContent = text;
+      feedback.textContent = i18n(text);
       feedback.style.color = good ? "rgba(112, 243, 154, 0.96)" : "rgba(255, 95, 109, 0.96)";
       feedback.classList.add("show");
       state.feedbackTimer = setTimeout(() => feedback.classList.remove("show"), 420);
     }
 
     function syncScoreLabels() {
-      scoreLabel.textContent = state.apmMode ? "APM" : "SCORE";
-      resultScoreLabel.textContent = state.apmMode ? "APM" : "Score";
+      scoreLabel.textContent = i18n(state.apmMode ? "APM" : "SCORE");
+      resultScoreLabel.textContent = i18n(state.apmMode ? "APM" : "Score");
     }
 
     function currentScoreValue() {
@@ -2238,10 +2494,10 @@
     function updateSurvivalHud() {
       const remainingMisses = Math.max(0, survivalMissLimit - state.survivalMisses);
       survivalStat.classList.toggle("show", state.survivalMode);
-      survivalMiss.textContent = `${remainingMisses}/${survivalMissLimit}`;
+      survivalMiss.textContent = i18n(`${remainingMisses}/${survivalMissLimit}`);
       document.querySelectorAll(".survival-hp").forEach(hud=>{
         hud.classList.toggle("show",state.survivalMode);
-        hud.setAttribute("aria-label",`残りHP ${remainingMisses} / ${survivalMissLimit}`);
+        hud.setAttribute("aria-label",i18n(`残りHP ${remainingMisses} / ${survivalMissLimit}`));
         hud.querySelectorAll("span").forEach((heart,index)=>heart.classList.toggle("depleted",index>=remainingMisses));
       });
     }
@@ -2253,10 +2509,10 @@
         : 0;
       state.score = currentScoreValue();
       syncScoreLabels();
-      scoreEl.textContent = state.score;
-      accuracyEl.textContent = `${accuracy}%`;
-      comboEl.textContent = state.combo;
-      reactionEl.textContent = `${avg}ms`;
+      scoreEl.textContent = i18n(state.score);
+      accuracyEl.textContent = i18n(`${accuracy}%`);
+      comboEl.textContent = i18n(state.combo);
+      reactionEl.textContent = i18n(`${avg}ms`);
       updateSurvivalHud();
     }
 
@@ -2292,6 +2548,11 @@
     }
 
     function setFocusPosition(x, y) {
+      if(compactPlayfield()){
+        const b=targetViewportBounds(48);
+        x=Math.max(b.left/stage.clientWidth,Math.min(b.right/stage.clientWidth,x));
+        y=Math.max(b.top/stage.clientHeight,Math.min(b.bottom/stage.clientHeight,y));
+      }
       state.focus.x = x;
       state.focus.y = y;
       stage.style.setProperty("--focus-x", `${x * 100}%`);
@@ -2362,10 +2623,23 @@
       state.focusAnimation = requestAnimationFrame(animateFocus);
     }
 
+    function compactPlayfield() {
+      return stage.clientWidth<720||stage.clientHeight<520;
+    }
+    function targetViewportBounds(size) {
+      const width=stage.clientWidth,height=stage.clientHeight,radius=size/2+12;
+      const left=Math.min(radius,width/2),right=Math.max(left,width-radius);
+      const top=Math.min(64+radius,height/2),bottom=Math.max(top,height-70-radius);
+      return {left,right,top,bottom};
+    }
+    function fitTargetToViewport(x,y,size) {
+      const b=targetViewportBounds(size);
+      return {x:Math.max(b.left,Math.min(b.right,x)),y:Math.max(b.top,Math.min(b.bottom,y))};
+    }
     function manyGridLayout() {
       const rect = stage.getBoundingClientRect();
       return { width: Math.max(1, Math.min(1100, rect.width - 48)),
-        height: Math.max(1, rect.height - 260), x: rect.width / 2, y: rect.height / 2 };
+        height: Math.max(1, rect.height - (compactPlayfield()?170:260)), x: rect.width / 2, y: rect.height / 2 };
     }
     function manyGridPoint(position, layout) {
       return {
@@ -2375,7 +2649,7 @@
     }
     function gridNineLayout() {
       const rect = stage.getBoundingClientRect();
-      const pitch = Math.max(24, Math.min(180, (rect.width-48)/3.2, (rect.height-220)/3.2));
+      const pitch = Math.max(24, Math.min(180, (rect.width-48)/3.2, (rect.height-(compactPlayfield()?155:220))/3.2));
       return { pitch, x: rect.width/2, y: rect.height/2 };
     }
     function targetSizeForViewport() {
@@ -2388,7 +2662,7 @@
       const minViewport = Math.min(rect.width, rect.height);
       const base = minViewport * 0.14;
       const scale = Number(targetSize.value) / 100;
-      return Math.round(Math.min(212, Math.max(74, base * scale)));
+      return Math.round(Math.min(212, Math.max(compactPlayfield()?44:74, base * scale)));
     }
 
     function makeBurst(x, y, size, className) {
@@ -2414,10 +2688,13 @@
       if (x <= left || x >= right || y <= top || y >= bottom) return { x, y };
       const padding = size / 2 + 12;
       const candidates = [{x:left,y},{x:right,y},{x,y:top},{x,y:bottom}]
+        .map(p=>compactPlayfield()?fitTargetToViewport(p.x,p.y,size):p)
         .filter(p => p.x >= padding && p.x <= stageRect.width - padding
-          && p.y >= padding && p.y <= stageRect.height - padding);
+          && p.y >= padding && p.y <= stageRect.height - padding)
+        .filter(p=>p.x<=left||p.x>=right||p.y<=top||p.y>=bottom);
       candidates.sort((a,b) => Math.hypot(a.x-x,a.y-y)-Math.hypot(b.x-x,b.y-y));
-      return candidates[0] || {x:Math.max(padding,Math.min(x,left)),y:Math.max(padding,Math.min(y,top))};
+      if(candidates[0])return candidates[0];
+      return compactPlayfield()?fitTargetToViewport(left,y,size):{x:Math.max(padding,Math.min(x,left)),y:Math.max(padding,Math.min(y,top))};
     }
 
     function chooseTargetPosition(size) {
@@ -2434,9 +2711,10 @@
       const rect = stage.getBoundingClientRect();
       const centerX = rect.width * state.focus.x;
       const centerY = rect.height * state.focus.y;
-      const marginTop = Math.max(72, size);
-      const marginBottom = Math.max(62, size);
-      const marginSide = Math.max(34, size);
+      const bounds=targetViewportBounds(size);
+      const marginTop = compactPlayfield()?bounds.top:Math.max(72, size);
+      const marginBottom = compactPlayfield()?rect.height-bounds.bottom:Math.max(62, size);
+      const marginSide = compactPlayfield()?bounds.left:Math.max(34, size);
       const minViewport = Math.min(rect.width, rect.height);
       const minDistance = minViewport * (Number(deadzone.value) / 100);
       const apmMaxDistance = Math.max(minDistance + size * 1.8, minViewport * (Number(apmSpread.value) / 100));
@@ -2478,7 +2756,7 @@
     const targetMotion = document.getElementById("targetMotion");
     targetMotion.addEventListener("input", () => {
       document.getElementById("targetMotionText").textContent =
-        ["OFF", "ゆっくり", "標準", "速め"][Number(targetMotion.value)];
+        i18n(["OFF", "ゆっくり", "標準", "速め"][Number(targetMotion.value)]);
     });
     function targetMotionEnabled() {
       return Number(targetMotion.value) > 0 && !state.gridNine && !state.gridMany && !state.attackMove && !state.multitask;
@@ -2494,8 +2772,9 @@
         const elapsed = (now - target.born) / 1000 * [0, .5, 1, 1.7][Number(targetMotion.value)];
         const padding = target.size / 2 + 12;
         const maxX = Math.max(padding, rect.width - padding);
-        const minY = Math.min(rect.height / 2, padding + 70);
-        const maxY = Math.max(minY, rect.height - padding - 90);
+        const b=targetViewportBounds(target.size);
+        const minY = compactPlayfield()?b.top:Math.min(rect.height / 2, padding + 70);
+        const maxY = compactPlayfield()?b.bottom:Math.max(minY, rect.height - padding - 90);
         target.x = Math.max(padding, Math.min(maxX,
           drift.x + 70 * (Math.sin(elapsed * .45 + drift.phase) - Math.sin(drift.phase))));
         target.y = Math.max(minY, Math.min(maxY,
@@ -2524,7 +2803,7 @@
         target.classList.add("apm-lead");
       }
       target.type = "button";
-      target.setAttribute("aria-label", label ? `的 ${label}` : "的");
+      target.setAttribute("aria-label", i18n(label ? `的 ${label}` : "的"));
       target.style.setProperty("--x", `${x}px`);
       target.style.setProperty("--y", `${y}px`);
       target.style.setProperty("--size", `${size}px`);
@@ -2537,7 +2816,7 @@
         if (label.length > 1) {
           labelEl.classList.add("wide");
         }
-        labelEl.textContent = label;
+        labelEl.textContent = i18n(label);
         target.appendChild(labelEl);
       }
       stage.appendChild(target);
@@ -2547,9 +2826,9 @@
         targetRecord.colorGroup = state.targets.length % 4;
         const group = targetColorGroups[targetRecord.colorGroup];
         target.style.setProperty("--group-hue", group.hue + "deg");
-        target.setAttribute("aria-label", group.name + "の的");
+        target.setAttribute("aria-label", i18n(group.name + "の的"));
         const mark = document.createElement("span");
-        mark.textContent = group.mark;
+        mark.textContent = i18n(group.mark);
         mark.style.cssText = "position:relative;z-index:2;color:#fff;font-size:12px;font-weight:800;pointer-events:none";
         target.appendChild(mark);
         }
@@ -2567,10 +2846,10 @@
         targetRecord.hp = 3;
         const health = document.createElement("span");
         health.className = "target-label target-health";
-        health.textContent = "3 HP";
+        health.textContent = i18n("3 HP");
         target.appendChild(health);
         targetRecord.health = health;
-        target.setAttribute("aria-label", "的 残り3HP");
+        target.setAttribute("aria-label", i18n("的 残り3HP"));
       }
       state.targets.push(targetRecord);
       if (!state.gridShot && !state.apmMode) {
@@ -2592,12 +2871,13 @@
 
     function createMoveZone() {
       const rect = stage.getBoundingClientRect();
-      const size = Math.min(240, Math.max(140, Math.min(rect.width, rect.height) * 0.24));
+      const compact=compactPlayfield();
+      const size = Math.min(240, Math.max(compact?72:140, Math.min(rect.width, rect.height) * 0.24));
       const inset = size / 2 + 24;
-      const top = 100 + size / 2;
-      const bottom = Math.max(top, rect.height - 160 - size / 2);
+      const top = (compact?64:100) + size / 2;
+      const bottom = Math.max(top, rect.height - (compact?70:160) - size / 2);
       const target = state.targetPoint;
-      const spacing = (size + target.size) / 2 + 84;
+      const spacing = (size + target.size) / 2 + (compact?24:84);
       const points = Array.from({ length: 32 }, (_, index) => {
         const angle = index * Math.PI / 16;
         return { x: target.x + Math.cos(angle) * spacing, y: target.y + Math.sin(angle) * spacing };
@@ -2610,12 +2890,12 @@
           state.movePosition = available[Math.floor(Math.random() * available.length)];
         } else {
           // If an edge leaves no room, place the pair together near the middle.
-          const next = { x: rect.width / 2, y: rect.height / 2 - spacing / 2 };
+          const next = compact?{x:rect.width/2-spacing/2,y:(top+bottom)/2}:{ x: rect.width / 2, y: rect.height / 2 - spacing / 2 };
           Object.assign(target, next);
           Object.assign(state.targets[0], next);
           state.target.style.setProperty("--x", `${next.x}px`);
           state.target.style.setProperty("--y", `${next.y}px`);
-          state.movePosition = { x: next.x, y: next.y + spacing };
+          state.movePosition = compact?{x:next.x+spacing,y:next.y}:{ x: next.x, y: next.y + spacing };
         }
         state.movePositionUses = 0;
       }
@@ -2623,8 +2903,8 @@
       const zone = document.createElement("button");
       zone.type = "button";
       zone.className = "move-zone";
-      zone.textContent = "MOVE";
-      zone.setAttribute("aria-label", "移動エリア");
+      zone.textContent = i18n("MOVE");
+      zone.setAttribute("aria-label", i18n("移動エリア"));
       zone.style.setProperty("--x", `${point.x}px`);
       zone.style.setProperty("--y", `${point.y}px`);
       zone.style.setProperty("--size", `${size}px`);
@@ -2686,7 +2966,7 @@
       const count = state.targets.filter(t => t.colorGroup === state.activeColorGroup).length;
       colorGroupHud.hidden = false;
       colorGroupHud.style.color = group.color;
-      colorGroupHud.textContent = group.mark + " " + group.name + " / 残り " + count;
+      colorGroupHud.textContent = i18n(group.mark + " " + group.name + " / 残り " + count);
       state.targets.forEach(t => {
         t.element.style.zIndex = t.colorGroup === state.activeColorGroup ? "22" : "12";
       });
@@ -2752,14 +3032,14 @@
         const draw = winding ? Math.max(0, Math.min(1, (now - pending.startsAt) / (pending.fireAt - pending.startsAt))) : 0;
         cue.style.setProperty("--draw", String(1 - draw * .65));
         cue.style.setProperty("--recovery", String(recovery));
-        document.getElementById("attackMoveCue").textContent = winding ? "MOVE不可 / 発射待ち" : queued ? "予約中 / MOVEで取消" : "MOVE OK";
-        document.getElementById("attackReadyCue").textContent = winding ? "AA 溜め中" : queued ? `早押し / ${Math.ceil(remaining)}ms待ち` : ready ? (state.attackMoved ? "AA READY" : "AA READY / MOVE待ち") : `次のAA ${(remaining / 1000).toFixed(2)}s`;
+        document.getElementById("attackMoveCue").textContent = i18n(winding ? "MOVE不可 / 発射待ち" : queued ? "予約中 / MOVEで取消" : "MOVE OK");
+        document.getElementById("attackReadyCue").textContent = i18n(winding ? "AA 溜め中" : queued ? `早押し / ${Math.ceil(remaining)}ms待ち` : ready ? (state.attackMoved ? "AA READY" : "AA READY / MOVE待ち") : `次のAA ${(remaining / 1000).toFixed(2)}s`);
       }
       hud.dataset.ready = String(ready);
       hud.dataset.queued = String(queued);
-      document.getElementById("asReadinessLabel").textContent = queued ? "早押し / 予約中" : winding ? "AA / 溜め中" : ready ? "READY" : `WAIT ${(remaining / 1000).toFixed(2)}s`;
+      document.getElementById("asReadinessLabel").textContent = i18n(queued ? "早押し / 予約中" : winding ? "AA / 溜め中" : ready ? "READY" : `WAIT ${(remaining / 1000).toFixed(2)}s`);
       document.getElementById("asReadinessFill").style.setProperty("--progress", `${100 * (winding ? 0 : Math.max(0, Math.min(1, 1 - remaining / (1000 / state.attackSpeed))))}%`);
-      document.getElementById("asInputFeedback").textContent = state.attackInputFeedback;
+      document.getElementById("asInputFeedback").textContent = i18n(state.attackInputFeedback);
       state.attackReadinessFrame = requestAnimationFrame(updateAttackReadiness);
     }
 
@@ -2783,7 +3063,7 @@
         if (cancel) {
           const interrupted = performance.now() >= pending.startsAt;
           pending.motion.className = "aa-motion cancelled";
-          pending.motion.querySelector(".aa-label").textContent = interrupted ? "MISS / CANCEL" : "予約取消";
+          pending.motion.querySelector(".aa-label").textContent = i18n(interrupted ? "MISS / CANCEL" : "予約取消");
           setTimeout(() => pending.motion.remove(), 650);
         } else pending.motion.remove();
       }
@@ -2812,7 +3092,7 @@
         return;
       }
       pending.motion.className = "aa-motion launched";
-      pending.motion.querySelector(".aa-label").textContent = "発射 / MOVE OK";
+      pending.motion.querySelector(".aa-label").textContent = i18n("発射 / MOVE OK");
       const cuePoint = attackCuePosition(pending.record);
       const origin = { x: cuePoint.x, y: cuePoint.y + 8 };
       const projectile = document.createElement("div");
@@ -2834,7 +3114,7 @@
           return;
         }
         pending.motion.className = "aa-motion fired";
-        pending.motion.querySelector(".aa-label").textContent = "HIT";
+        pending.motion.querySelector(".aa-label").textContent = i18n("HIT");
         setTimeout(() => pending.motion.remove(), 420);
         state.movePositionUses += 1;
         registerHit(pending.record.x, pending.record.y, pending.record.size, pending.record);
@@ -2863,7 +3143,7 @@
       ring.className = "aa-ring";
       const label = document.createElement("span");
       label.className = "aa-label";
-      label.textContent = "予約";
+      label.textContent = i18n("予約");
       motion.append(ring, label);
       stage.appendChild(motion);
       pending.motion = motion;
@@ -2872,7 +3152,7 @@
         if (state.attackPending !== pending || !state.playing) return;
         record.element.classList.add("winding");
         motion.className = "aa-motion windup";
-        label.textContent = "AA";
+        label.textContent = i18n("AA");
         setAttackArmed(state.attackArmed);
       };
       if (delay > 0) state.attackStartTimer = setTimeout(showWindup, delay);
@@ -2888,12 +3168,12 @@
       updateAttackReadiness();
       stage.classList.toggle("attack-ready", armed);
       stage.classList.toggle("attack-mode", state.attackMove);
-      document.getElementById("sessionMeta").textContent = state.attackMove
+      document.getElementById("sessionMeta").textContent = i18n(state.attackMove
         ? (armed ? (state.attackMoved ? "ATTACK MOVE / A READY" : "ATTACK MOVE / A · MOVE待ち") : "ATTACK MOVE / A 待機")
-        : "PERIPHERAL FOCUS";
+        : "PERIPHERAL FOCUS");
       if (state.playing && state.attackMove && state.attackTiming) {
         const phase = state.attackPending ? (performance.now() < state.attackPending.startsAt ? "QUEUED" : "WINDUP") : performance.now() < state.attackUntil ? "COOLDOWN / MOVE" : armed ? (state.attackMoved ? "A READY" : "MOVE待ち") : "READY / A 待機";
-        document.getElementById("sessionMeta").textContent = `AS ${state.attackSpeed.toFixed(2)} / ${phase}`;
+        document.getElementById("sessionMeta").textContent = i18n(`AS ${state.attackSpeed.toFixed(2)} / ${phase}`);
       }
     }
 
@@ -2967,8 +3247,8 @@
       if (state.attackMove && targetRecord) {
         targetRecord.hp -= 1;
         if (targetRecord.hp > 0) {
-          targetRecord.health.textContent = `${targetRecord.hp} HP`;
-          targetRecord.element.setAttribute("aria-label", `的 残り${targetRecord.hp}HP`);
+          targetRecord.health.textContent = i18n(`${targetRecord.hp} HP`);
+          targetRecord.element.setAttribute("aria-label", i18n(`的 残り${targetRecord.hp}HP`));
           updateHud();
           showFeedback("HIT", true);
           return;
@@ -3028,7 +3308,7 @@
       state.roundDuration = Math.max(5, state.sessionDuration - (round - 1) * 2);
       state.roundDeadline = performance.now() + state.roundDuration * 1000;
       state.remaining = state.roundDuration;
-      timeEl.textContent = state.remaining + " / R" + round;
+      timeEl.textContent = i18n(state.remaining + " / R" + round);
       timerFill.style.transform = "scaleX(1)";
       if (round > 1) showFeedback("ROUND " + round, true);
     }
@@ -3056,7 +3336,7 @@
         state.remaining = isManyChallenge()
           ? Math.max(0, Math.ceil((state.roundDeadline - performance.now()) / 1000))
           : state.remaining - 1;
-        timeEl.textContent = isManyChallenge() ? state.remaining + " / R" + state.challengeRound : state.remaining;
+        timeEl.textContent = i18n(isManyChallenge() ? state.remaining + " / R" + state.challengeRound : state.remaining);
         timerFill.style.transform = `scaleX(${Math.max(0, state.remaining / (isManyChallenge() ? state.roundDuration : state.duration))})`;
         updateHud();
         if (state.remaining <= 0) {
@@ -3081,16 +3361,16 @@
         ? Math.round(state.reactions.reduce((sum, value) => sum + value, 0) / state.reactions.length)
         : 0;
       state.score = currentScoreValue();
-      resultTitle.textContent = state.survivalMode && state.survivalMisses >= survivalMissLimit ? "Game Over" : "Training Complete";
+      resultTitle.textContent = i18n(state.survivalMode && state.survivalMisses >= survivalMissLimit ? "Game Over" : "Training Complete");
       if (state.gridMany && document.getElementById("manyChallenge").checked) {
-        resultTitle.textContent = "Time Up / Round " + state.challengeRound;
+        resultTitle.textContent = i18n("Time Up / Round " + state.challengeRound);
       }
-      resultScore.textContent = state.score;
+      resultScore.textContent = i18n(state.score);
       practiceResult.hidden=!state.targetPractice;
-      if(state.targetPractice)practiceResult.textContent="CRITICAL "+targetPractice.criticals+" / BONUS +"+targetPractice.bonus+" / PENALTY -"+targetPractice.penalties;
-      resultAccuracy.textContent = `${accuracy}%`;
-      resultCombo.textContent = state.bestCombo;
-      resultReaction.textContent = `${avg}ms`;
+      if(state.targetPractice)practiceResult.textContent=i18n("CRITICAL "+targetPractice.criticals+" / BONUS +"+targetPractice.bonus+" / PENALTY -"+targetPractice.penalties);
+      resultAccuracy.textContent = i18n(`${accuracy}%`);
+      resultCombo.textContent = i18n(state.bestCombo);
+      resultReaction.textContent = i18n(`${avg}ms`);
       const savedList = saveRanking(avg, accuracy, completedDuration);
       renderRanking(savedList, resultRankingTitle, resultRankingList, completedDuration);
       renderRanking();
@@ -3226,7 +3506,7 @@
       if (state.playing) return;
       state.attackTiming = document.getElementById("attackTiming").checked;
       state.attackSpeed = Number(document.getElementById("attackSpeed").value);
-      document.getElementById("attackSpeedText").textContent = `${state.attackSpeed.toFixed(2)} / ${(1 / state.attackSpeed).toFixed(2)}秒`;
+      document.getElementById("attackSpeedText").textContent = i18n(`${state.attackSpeed.toFixed(2)} / ${(1 / state.attackSpeed).toFixed(2)}秒`);
       renderRanking();
     }
     document.getElementById("attackTiming").addEventListener("change", syncAttackSettings);
@@ -3245,28 +3525,28 @@
       document.getElementById("targetPracticeMap").hidden=true;
       if (!state.gridShot) state.gridMany = false;
       document.getElementById("gridManyBtn").setAttribute("aria-pressed", String(state.gridShot && state.gridMany && !state.gridColor));
-      document.getElementById("gridManyBtn").textContent = state.gridShot && state.gridMany && !state.gridColor ? "GridShot 80 ON" : "GridShot 80";
+      document.getElementById("gridManyBtn").textContent = i18n(state.gridShot && state.gridMany && !state.gridColor ? "GridShot 80 ON" : "GridShot 80");
       document.getElementById("colorManyBtn").setAttribute("aria-pressed", String(state.gridShot && state.gridMany && state.gridColor));
       document.getElementById("manyChallenge").disabled = !state.gridMany;
       if (!state.gridShot) state.gridNine=false;
       document.getElementById("gridNineBtn").setAttribute("aria-pressed",String(state.gridShot&&state.gridNine));
-      document.getElementById("gridNineBtn").textContent=state.gridShot&&state.gridNine?"GridShot 3×3 ON":"GridShot 3×3";
+      document.getElementById("gridNineBtn").textContent=i18n(state.gridShot&&state.gridNine?"GridShot 3×3 ON":"GridShot 3×3");
       state.multitask = false;
       document.getElementById("multitaskBtn").setAttribute("aria-pressed", "false");
-      document.getElementById("multitaskBtn").textContent = "Multitask 4";
+      document.getElementById("multitaskBtn").textContent = i18n("Multitask 4");
       document.getElementById("multitaskFiveBtn").setAttribute("aria-pressed", "false");
-      document.getElementById("multitaskFiveBtn").textContent = "Multitask 5";
+      document.getElementById("multitaskFiveBtn").textContent = i18n("Multitask 5");
       document.getElementById("attackSettings").hidden = !state.attackMove;
       state.attackMoved = false;
       setAttackArmed(false);
       attackMoveBtn.setAttribute("aria-pressed", String(state.attackMove));
-      attackMoveBtn.textContent = state.attackMove ? "Attack Move ON" : "Attack Move";
+      attackMoveBtn.textContent = i18n(state.attackMove ? "Attack Move ON" : "Attack Move");
       gridShotBtn.setAttribute("aria-pressed", String(state.gridShot&&!state.gridNine&&!state.gridMany));
-      gridShotBtn.textContent = state.gridShot&&!state.gridNine&&!state.gridMany ? "GridShot ON" : "GridShot";
+      gridShotBtn.textContent = i18n(state.gridShot&&!state.gridNine&&!state.gridMany ? "GridShot ON" : "GridShot");
       apmBtn.setAttribute("aria-pressed", String(state.apmMode));
-      apmBtn.textContent = state.apmMode ? "APM ON" : "APM";
+      apmBtn.textContent = i18n(state.apmMode ? "APM ON" : "APM");
       survivalBtn.setAttribute("aria-pressed", String(state.survivalMode));
-      survivalBtn.textContent = state.survivalMode ? "Survival ON" : "Survival OFF";
+      survivalBtn.textContent = i18n(state.survivalMode ? "Survival ON" : "Survival OFF");
       updateSurvivalHud();
       syncScoreLabels();
     }
@@ -3362,7 +3642,7 @@
       state.calm = !state.calm;
       playSound("toggle");
       calmBtn.setAttribute("aria-pressed", String(state.calm));
-      calmBtn.textContent = state.calm ? "集中モード ON" : "集中モード";
+      calmBtn.textContent = i18n(state.calm ? "集中モード ON" : "集中モード");
       stage.style.backgroundSize = state.calm ? "auto, 120px 120px, 120px 120px, auto" : "auto, 72px 72px, 72px 72px, auto";
     });
 
@@ -3370,7 +3650,7 @@
       state.movingFocus = !state.movingFocus;
       playSound("toggle");
       movingFocusBtn.setAttribute("aria-pressed", String(state.movingFocus));
-      movingFocusBtn.textContent = state.movingFocus ? "中心移動 ON" : "中心移動";
+      movingFocusBtn.textContent = i18n(state.movingFocus ? "中心移動 ON" : "中心移動");
       startFocusMotion();
       renderRanking();
     });
@@ -3417,6 +3697,26 @@
     });
     document.getElementById("manyChallenge").disabled = true;
     document.getElementById("manyChallenge").addEventListener("change", () => renderRanking());
+    let lastPlayfieldSize={width:stage.clientWidth,height:stage.clientHeight};
+    window.addEventListener('resize',()=>{
+      const previous=lastPlayfieldSize;
+      lastPlayfieldSize={width:stage.clientWidth,height:stage.clientHeight};
+      setFocusPosition(state.focus.x,state.focus.y);
+      if(!state.playing||state.targetPractice||state.multitask||state.gridMany||state.gridNine)return;
+      const size=targetSizeForViewport();
+      for(const target of state.targets){
+        const fitted=fitTargetToViewport(target.x*lastPlayfieldSize.width/Math.max(1,previous.width),target.y*lastPlayfieldSize.height/Math.max(1,previous.height),size);
+        Object.assign(target,avoidColorHoldLegend(fitted.x,fitted.y,size),{size});
+        if(target.drift)Object.assign(target.drift,{x:target.x,y:target.y,phase:0});
+        target.element.style.setProperty('--x',target.x+'px');target.element.style.setProperty('--y',target.y+'px');target.element.style.setProperty('--size',size+'px');
+        if(state.target===target.element)state.targetPoint={x:target.x,y:target.y,size};
+      }
+      if(state.attackMove&&state.targetPoint){
+        const moved=state.attackMoved,armed=state.attackArmed,uses=state.movePositionUses;
+        state.moveZone?.remove();state.movePosition=null;createMoveZone();
+        state.attackMoved=moved;state.movePositionUses=uses;setAttackArmed(armed);
+      }
+    });
     window.addEventListener("resize", () => {
       if (!state.playing || !state.gridShot || !state.gridMany) return;
       const layout = manyGridLayout(), size = targetSizeForViewport();
@@ -3464,14 +3764,14 @@
     let colorHoldIndex = 0, colorHoldStep = -1;
     const colorHoldLegend = document.createElement("aside");
     colorHoldLegend.className = "apm-key-legend";
-    colorHoldLegend.setAttribute("aria-label", "ライトの色と押し続けるキー");
+    colorHoldLegend.setAttribute("aria-label", i18n("ライトの色と押し続けるキー"));
     const colorHoldLabel = document.createElement("div");
     colorHoldLabel.setAttribute("aria-live", "polite");
     const colorHoldRow = document.createElement("div");colorHoldRow.className="key-row";
     for (const item of colorHoldKeys) {
       const chip=document.createElement("span");chip.className="key-chip";
-      chip.style.setProperty("--key-color",item.color);chip.textContent=item.key;
-      chip.setAttribute("aria-label",`${item.key} ${item.name}`);colorHoldRow.append(chip);
+      chip.style.setProperty("--key-color",item.color);chip.textContent=i18n(item.key);
+      chip.setAttribute("aria-label",i18n(`${item.key} ${item.name}`));colorHoldRow.append(chip);
     }
     colorHoldLegend.append(colorHoldLabel,colorHoldRow);stage.append(colorHoldLegend);
     window.addEventListener("resize",()=>{
@@ -3490,7 +3790,7 @@
       colorHoldIndex=colorHoldStep<0?Math.floor(Math.random()*4):(colorHoldIndex+1+Math.floor(Math.random()*3))%4;
       colorHoldStep=step;
       const item=colorHoldKeys[colorHoldIndex];stage.style.setProperty("--hold-color",item.color);
-      colorHoldLabel.textContent=`${item.key} を押しながらクリック`;
+      colorHoldLabel.textContent=i18n(`${item.key} を押しながらクリック`);
       [...colorHoldRow.children].forEach((chip,i)=>chip.classList.toggle("active",i===colorHoldIndex));
     }
     function stopColorHold(){heldColorKeys.clear();stage.classList.remove("color-hold-active");}
@@ -3521,7 +3821,7 @@
       state.survivalMisses = 0;
       playSound("toggle");
       survivalBtn.setAttribute("aria-pressed",String(state.survivalMode));
-      survivalBtn.textContent=state.survivalMode?"Survival ON":"Survival OFF";
+      survivalBtn.textContent=i18n(state.survivalMode?"Survival ON":"Survival OFF");
       renderRanking();
       updateHud();
     });
@@ -3546,7 +3846,7 @@
     soundBtn.addEventListener("click", () => {
       state.sound = !state.sound;
       soundBtn.setAttribute("aria-pressed", String(state.sound));
-      soundBtn.textContent = state.sound ? "Sound ON" : "Sound OFF";
+      soundBtn.textContent = i18n(state.sound ? "Sound ON" : "Sound OFF");
       if (state.sound) {
         playSound("toggle");
       }
@@ -3556,7 +3856,7 @@
     const multiLayer = document.createElement("section");
     multiLayer.id = "multitaskLayer";
     multiLayer.hidden = true;
-    multiLayer.setAttribute("aria-label", "Multitask");
+    multiLayer.setAttribute("aria-label", i18n("Multitask"));
     multiLayer.innerHTML = '<header><strong>MULTITASK</strong><span id="multiScore">0.0 s</span><span id="multiPhase">1 / 4 TASKS</span><button class="button ghost" id="multiExit" type="button">終了</button></header><canvas id="multiCanvas" aria-label="的・WASD回避・浮遊・ミニマップの同時操作"></canvas><div id="multiResult" hidden><h2>GAME OVER</h2><p id="multiReason"></p><strong id="multiFinal"></strong><p id="multiBest"></p><button class="button" id="multiRetry" type="button">Retry</button><button class="button ghost" id="multiMenu" type="button">Menu</button></div>';
     document.body.appendChild(multiLayer);
     const multiSurvivalHp=survivalHp.cloneNode(true);multiSurvivalHp.id="multiSurvivalHp";multiLayer.append(multiSurvivalHp);
@@ -3576,7 +3876,7 @@
     function showMultiIntro() {
       multi.intro=true; multi.keys.clear();
       const [title,description]=multiInstructions[multi.phase-1];
-      document.getElementById("multiIntroTitle").textContent=title;
+      document.getElementById("multiIntroTitle").textContent=i18n(title);
       const survivalDescriptions=[
         "的を2回クリックして壊します。各的は10秒以内。空振り・時間切れは1HP減少。",
         "Wで上、Sで下に移動。右から来る弾に当たると1HP減少。",
@@ -3584,13 +3884,13 @@
         "スペース長押しで上昇、離すと下降。赤い障害物に当たると1HP減少。",
         "指定されたレーンを6秒以内にクリック。間違いや時間切れは1HP減少。"
       ];
-      document.getElementById("multiIntroText").textContent=(state.survivalMode?survivalDescriptions[multi.phase-1]+" 3回ミスで終了です。":description)+" 説明中は全タスクとスコアを停止しています。";
+      document.getElementById("multiIntroText").textContent=i18n((state.survivalMode?survivalDescriptions[multi.phase-1]+" 3回ミスで終了です。":description)+" 説明中は全タスクとスコアを停止しています。");
       multiIntro.hidden=false;
     }
     document.getElementById("multiContinue").addEventListener("click",()=>{
       multi.intro=false;multiIntro.hidden=true;multi.keys.clear();multi.last=performance.now();
     });
-    multiLayer.querySelector("header strong").textContent = "EYES FORGE";
+    multiLayer.querySelector("header strong").textContent = i18n("EYES FORGE");
     const multiTargets = document.createElement("div");
     multiTargets.id = "multiTargets";
     multiTargets.setAttribute("aria-hidden", "true");
@@ -3613,7 +3913,8 @@
     }
     function multiArea(index) {
       const r = multiRects()[index];
-      return { x: r.x+14, y: r.y+64, w: Math.max(1,r.w-28), h: Math.max(1,r.h-82) };
+      const compact=compactPlayfield(),side=compact?8:14,top=compact?44:64,bottom=compact?10:18;
+      return { x: r.x+side, y: r.y+top, w: Math.max(1,r.w-side*2), h: Math.max(1,r.h-top-bottom) };
     }
     function multiTarget(index) {
       // Fixed separated cells keep medium-sized 2HP targets usable after each split.
@@ -3675,9 +3976,9 @@
         best = Math.max(Number.isFinite(old) ? old : 0, best);
         localStorage.setItem(bestKey, String(best));
       } catch {}
-      document.getElementById("multiReason").textContent = reason;
-      document.getElementById("multiFinal").textContent = multi.elapsed.toFixed(1)+" s";
-      document.getElementById("multiBest").textContent = "BEST "+best.toFixed(1)+" s";
+      document.getElementById("multiReason").textContent = i18n(reason);
+      document.getElementById("multiFinal").textContent = i18n(multi.elapsed.toFixed(1)+" s");
+      document.getElementById("multiBest").textContent = i18n("BEST "+best.toFixed(1)+" s");
       document.getElementById("multiResult").hidden = false;
       playSound("miss");
     }
@@ -3697,7 +3998,7 @@
       recover();state.survivalMisses+=1;updateSurvivalHud();
       if(state.survivalMisses>=survivalMissLimit){endMultitask(reason+" / 3 MISS");return;}
       playSound("miss");
-      document.getElementById("multiPhase").textContent="MISS / HP "+(survivalMissLimit-state.survivalMisses)+"/"+survivalMissLimit;
+      document.getElementById("multiPhase").textContent=i18n("MISS / HP "+(survivalMissLimit-state.survivalMisses)+"/"+survivalMissLimit);
     }
     function multiStep(dt) {
       const before = multi.phase;
@@ -3812,16 +4113,16 @@
         multiIntro.style.maxHeight=Math.max(100,pane.h-16)+"px";
         multiIntro.style.overflowY="auto";
       }
-      document.getElementById("multiScore").textContent=multi.elapsed.toFixed(1)+" s";
-      document.getElementById("multiPhase").textContent=multi.phase+" / "+multi.maxTasks+" TASKS";
+      document.getElementById("multiScore").textContent=i18n(multi.elapsed.toFixed(1)+" s");
+      document.getElementById("multiPhase").textContent=i18n(multi.phase+" / "+multi.maxTasks+" TASKS");
       const titles=["01 / TARGET","02 / DODGE · WS","03 / HOLD · AD","04 / FLOAT · SPACE","05 / MINIMAP"];
       multiRects().forEach((r,i)=>{
         c.strokeStyle="rgba(255,255,255,.14)"; c.strokeRect(r.x+.5,r.y+.5,r.w-1,r.h-1);
-        c.fillStyle="#e6ece8"; c.font="bold 13px sans-serif"; c.textAlign="left"; c.fillText(titles[i],r.x+16,r.y+25);
+        c.fillStyle="#e6ece8"; c.font="bold 13px sans-serif"; c.textAlign="left"; c.fillText(i18n(titles[i]),r.x+16,r.y+25,Math.max(1,r.w-32));
         c.font="12px sans-serif"; c.fillStyle="#9eaca4";
         const sub = i===0 ? "2 HP / 10s" : i===1 ? "DODGE" : i===2 ? "HOLD 1s / "+Math.max(0,multi.hold.due-multi.elapsed).toFixed(1)+"s" : i===3 ? "AIRBORNE" : multi.lane ? multi.lane+"  "+Math.max(0,multi.laneDue-multi.elapsed).toFixed(1)+"s" : "CLEAR";
         if(i===4&&multi.lane){c.font="bold 16px sans-serif";c.fillStyle="#ffe49f";}
-        c.fillText(sub,r.x+16,r.y+46);
+        c.fillText(i18n(sub),r.x+16,r.y+46,Math.max(1,r.w-32));
       });
       let a=multiArea(0);
       const radius=multiTargetRadius(a);
@@ -3832,7 +4133,7 @@
           target.style.setProperty("--x",x+"px");
           target.style.setProperty("--y",y+"px");
           target.style.setProperty("--size",radius*2+"px");
-          target.firstChild.textContent=t.hp+" HP";
+          target.firstChild.textContent=i18n(t.hp+" HP");
         }
         c.strokeStyle="rgba(255,173,18,.65)"; c.lineWidth=2; c.beginPath(); c.arc(x,y,radius+8,-Math.PI/2,-Math.PI/2+Math.PI*2*Math.max(0,(t.due-multi.elapsed)/10));c.stroke();
       });
@@ -3851,12 +4152,13 @@
         a=multiArea(2);
         const hold=multi.hold,y=a.y+a.h*.5;
         c.strokeStyle="#586862";c.lineWidth=2;c.beginPath();c.moveTo(a.x,y);c.lineTo(a.x+a.w,y);c.stroke();
-        c.fillStyle="rgba(112,243,154,.18)";c.fillRect(a.x+(hold.goal-.07)*a.w,y-36,.14*a.w,72);
-        c.strokeStyle="#70f39a";c.strokeRect(a.x+(hold.goal-.07)*a.w,y-36,.14*a.w,72);
-        c.fillStyle="#70f39a";c.fillRect(a.x+(hold.goal-.07)*a.w,y+42,.14*a.w*Math.min(1,hold.time),4);
+        const half=compactPlayfield()?Math.min(26,a.h*.25):36;
+        c.fillStyle="rgba(112,243,154,.18)";c.fillRect(a.x+(hold.goal-.07)*a.w,y-half,.14*a.w,half*2);
+        c.strokeStyle="#70f39a";c.strokeRect(a.x+(hold.goal-.07)*a.w,y-half,.14*a.w,half*2);
+        c.fillStyle="#70f39a";c.fillRect(a.x+(hold.goal-.07)*a.w,y+half+6,.14*a.w*Math.min(1,hold.time),4);
         multiCircle(a.x+hold.x*a.w,y,10,"#ffad12");
         c.fillStyle="#f5f7f8";c.font="bold 13px sans-serif";c.textAlign="center";
-        c.fillText(hold.time.toFixed(1)+" / 1.0s",a.x+a.w/2,y+76);
+        c.fillText(hold.time.toFixed(1)+" / 1.0s",a.x+a.w/2,compactPlayfield()?Math.min(a.y+a.h-2,y+half+24):y+76);
       }
       if(multi.phase>=4) {
         a=multiArea(3);
@@ -3976,7 +4278,7 @@
         state.multitask=enabled;
         state.multitaskTasks=tasks;
         document.getElementById(id).setAttribute("aria-pressed",String(enabled));
-        document.getElementById(id).textContent="Multitask "+tasks+(enabled?" ON":"");
+        document.getElementById(id).textContent=i18n("Multitask "+tasks+(enabled?" ON":""));
         renderRanking();
         playSound("toggle");
       });
@@ -3984,7 +4286,7 @@
 
     const practiceCanvas=document.createElement("canvas");
     practiceCanvas.style.cssText="position:absolute;inset:0;width:100%;height:100%;z-index:5;display:none;touch-action:none;cursor:inherit";
-    practiceCanvas.setAttribute("aria-label","Target Select 練習フィールド");
+    practiceCanvas.setAttribute("aria-label",i18n("Target Select 練習フィールド"));
     stage.append(practiceCanvas);
     const practiceCtx=practiceCanvas.getContext("2d");
     const practiceStatus=document.createElement("div");
@@ -4031,7 +4333,7 @@
       burst:'<path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/><path d="M20 2v4"/><path d="M22 4h-4"/><circle cx="4" cy="20" r="2"/>',
       e:'<path d="M4 16v-2.38C4 11.5 2.97 10.5 3 8c.03-2.72 1.49-6 4.5-6C9.37 2 10 3.8 10 5.5c0 3.11-2 5.66-2 8.68V16a2 2 0 1 1-4 0Z"/><path d="M20 20v-2.38c0-2.12 1.03-3.12 1-5.62-.03-2.72-1.49-6-4.5-6C14.63 6 14 7.8 14 9.5c0 3.11 2 5.66 2 8.68V20a2 2 0 1 0 4 0Z"/><path d="M16 17h4"/><path d="M4 13h4"/>'
     };
-    const practiceSkillbar=document.createElement("div");practiceSkillbar.className="practice-skillbar";practiceSkillbar.hidden=true;practiceSkillbar.setAttribute("role","group");practiceSkillbar.setAttribute("aria-label","スキルのクールダウン");stage.append(practiceSkillbar);
+    const practiceSkillbar=document.createElement("div");practiceSkillbar.className="practice-skillbar";practiceSkillbar.hidden=true;practiceSkillbar.setAttribute("role","group");practiceSkillbar.setAttribute("aria-label",i18n("スキルのクールダウン"));stage.append(practiceSkillbar);
     practiceSkillbar.addEventListener("pointerdown",event=>event.stopPropagation());
     const practiceSkillSlots=[
       {key:"Q",at:0,field:"qReady",cooldown:950,color:"#7dd9f3",icon:"q",name:"直線スキル"},
@@ -4045,7 +4347,7 @@
       const icon=document.createElement("span");icon.className="practice-skill-icon";
       const cover=document.createElement("span");cover.className="practice-skill-cover";
       const value=document.createElement("span");value.className="practice-skill-value";
-      const key=document.createElement("span");key.className="practice-skill-key";key.textContent=spec.key;
+      const key=document.createElement("span");key.className="practice-skill-key";key.textContent=i18n(spec.key);
       const unlock=document.createElement("span");unlock.className="practice-skill-unlock";
       for(const node of [icon,cover,value,key,unlock])node.setAttribute("aria-hidden","true");
       slot.append(icon,cover,value,key,unlock);practiceSkillbar.append(slot);
@@ -4056,13 +4358,13 @@
       for(const spec of practiceSkillSlots){
         const locked=p.unlockProgress<spec.at,end=spec.key==="Q"?Math.max(p.qReady,p.qInputReady):p[spec.field],remaining=Math.max(0,end-now);
         const status=locked?"locked":remaining>0?"cooldown":"ready";
-        const text=locked?"未解放":remaining>0?(Math.ceil(remaining/100)/10).toFixed(1):"READY";
+        const text=i18n(locked?"未解放":remaining>0?(Math.ceil(remaining/100)/10).toFixed(1):"READY");
         if(spec.slot.dataset.status!==status)spec.slot.dataset.status=status;
-        if(spec.value.textContent!==text)spec.value.textContent=text;
-        const progress=locked?p.unlockProgress+"/"+spec.at:"";if(spec.unlock.textContent!==progress)spec.unlock.textContent=progress;
+        if(spec.value.textContent!==text)spec.value.textContent=i18n(text);
+        const progress=locked?p.unlockProgress+"/"+spec.at:"";if(spec.unlock.textContent!==progress)spec.unlock.textContent=i18n(progress);
         spec.cover.style.transform="scaleY("+(locked?1:Math.min(1,remaining/spec.cooldown))+")";
-        const label=spec.key+" "+spec.name+" / "+(locked?"未解放 "+progress:remaining>0?"残り "+text+"秒":"使用可能");
-        if(spec.slot.getAttribute("aria-label")!==label){spec.slot.setAttribute("aria-label",label);spec.slot.title=label;}
+        const label=i18n(spec.key+" "+spec.name+" / "+(locked?"未解放 "+progress:remaining>0?"残り "+text+"秒":"使用可能"));
+        if(spec.slot.getAttribute("aria-label")!==label){spec.slot.setAttribute("aria-label",i18n(label));spec.slot.title=i18n(label);}
       }
     }
     function practiceReplaceTarget(t){
@@ -4134,8 +4436,8 @@
       stage.classList.add("playing");titleBlock.classList.add("hidden");controls.classList.add("hidden");results.classList.remove("show");menu.style.pointerEvents="none";
       practiceCanvas.style.display="block";practiceStatus.hidden=practiceProgress.hidden=false;playSound("start");updateHud();
       practiceSkillbar.hidden=false;updatePracticeSkills(performance.now());
-      document.getElementById("sessionMeta").textContent="TARGET SELECT v14 / 全種目Survival / 的 52px";
-      state.gameTimer=setInterval(()=>{state.remaining=Math.max(0,Math.ceil(state.duration-(performance.now()-state.startedAt)/1000));timeEl.textContent=state.remaining;timerFill.style.transform="scaleX("+(state.remaining/state.duration)+")";if(!state.remaining)endGame();},100);
+      document.getElementById("sessionMeta").textContent=i18n("TARGET SELECT v14 / 全種目Survival / 的 52px");
+      state.gameTimer=setInterval(()=>{state.remaining=Math.max(0,Math.ceil(state.duration-(performance.now()-state.startedAt)/1000));timeEl.textContent=i18n(state.remaining);timerFill.style.transform="scaleX("+(state.remaining/state.duration)+")";if(!state.remaining)endGame();},100);
       p.frame=requestAnimationFrame(drawTargetPractice);
     }
     function practiceHit(t,now,silentMiss=false,attack={}){
@@ -4301,9 +4603,9 @@
       if(now<p.criticalGlow){c.strokeStyle="#fff0af";c.lineWidth=2;c.beginPath();c.arc(player.x,player.y,26+(1-(p.criticalGlow-now)/260)*18,0,Math.PI*2);c.stroke();}
       for(const shot of p.shots){c.fillStyle=shot.kind==="skill"?"#8deefa":"#ffe1a4";c.beginPath();c.arc(shot.x,shot.y,shot.kind==="skill"?5:3,0,Math.PI*2);c.fill();}
       const progressText="CRITICAL "+p.criticals+" / CHAIN "+p.critStreak;
-      if(practiceProgress.textContent!==progressText)practiceProgress.textContent=progressText;
+      if(practiceProgress.textContent!==progressText)practiceProgress.textContent=i18n(progressText);
       updatePracticeSkills(now);
-      if(now<p.unlockNoticeUntil){c.fillStyle="#ffe59d";c.font="bold 16px sans-serif";c.textAlign="center";c.fillText(p.unlockNotice,p.width/2,p.height/2-105);}
+      if(now<p.unlockNoticeUntil){c.fillStyle="#ffe59d";c.font="bold 16px sans-serif";c.textAlign="center";c.fillText(i18n(p.unlockNotice),p.width/2,p.height/2-105,Math.max(1,p.width-40));}
       p.frame=requestAnimationFrame(drawTargetPractice);
     }
     const practiceSprites=new Map();
@@ -4331,7 +4633,7 @@
     function setupPublicMenu() {
       const panel=document.getElementById('controls'),scroll=panel.querySelector('.settings-scroll');
       panel.classList.add('public-menu');
-      document.querySelector('#titleBlock p').textContent='視覚・判断・操作のトレーニング';
+      document.querySelector('#titleBlock p').textContent=i18n('視覚・判断・操作のトレーニング');
       const modes=[
         ['normalModeBtn','周辺視野','中央を見ながら、現れた的をクリック。','的を撃てた数がスコア。','視覚・クリック'],
         ['gridShotBtn','GridShot','3つの的を自由な順番でクリック。','撃つとすぐに次の的を補充。','視覚・クリック'],
@@ -4345,9 +4647,9 @@
         ['attackMoveBtn','Attack Move','MOVEを右クリック → A → 的を左クリック。','攻撃の間に移動を挟む練習。','操作・タイミング'],
         ['targetPracticeBtn','Target Select','右クリックで移動・攻撃。A → 左クリックでも攻撃。Qでスキル。','動く金色の的を狙う。W/E/Rは成功回数で解放。','操作・タイミング']
       ];
-      const tabs=document.createElement('div');tabs.className='menu-tabs';tabs.setAttribute('role','tablist');tabs.setAttribute('aria-label','メニュー');
+      const tabs=document.createElement('div');tabs.className='menu-tabs';tabs.setAttribute('role','tablist');tabs.setAttribute('aria-label',i18n('メニュー'));
       const pages=['トレーニング','設定','記録'].map((name,i)=>{
-        const tab=document.createElement('button');tab.type='button';tab.id='menuTab'+i;tab.textContent=name;tab.setAttribute('role','tab');tab.setAttribute('aria-controls','menuPage'+i);tab.setAttribute('aria-selected',String(i===0));tab.tabIndex=i===0?0:-1;tabs.append(tab);
+        const tab=document.createElement('button');tab.type='button';tab.id='menuTab'+i;tab.textContent=i18n(name);tab.setAttribute('role','tab');tab.setAttribute('aria-controls','menuPage'+i);tab.setAttribute('aria-selected',String(i===0));tab.tabIndex=i===0?0:-1;tabs.append(tab);
         const page=document.createElement('section');page.className='menu-page';page.id='menuPage'+i;page.setAttribute('role','tabpanel');page.setAttribute('aria-labelledby',tab.id);page.hidden=i!==0;
         tab.addEventListener('click',()=>selectTab(i));return page;
       });
@@ -4356,45 +4658,45 @@
       panel.prepend(tabs);panel.style.gridTemplateRows='auto minmax(0,1fr) auto';
       const layout=document.createElement('div');layout.className='training-layout';pages[0].append(layout);
       const choices=document.createElement('section'),setup=document.createElement('section');setup.className='session-setup';layout.append(choices,setup);
-      const heading=document.createElement('h2');heading.textContent='種目を選ぶ';choices.append(heading);
-      const mobileSelect=document.createElement('select');mobileSelect.className='mobile-mode-select';mobileSelect.id='mobileModeSelect';mobileSelect.setAttribute('aria-label','種目を選ぶ');choices.append(mobileSelect);
-      for(const group of ['視覚・クリック','判断・キー操作','操作・タイミング']){const options=document.createElement('optgroup');options.label=group;for(const mode of modes.filter(m=>m[4]===group)){const option=document.createElement('option');option.value=mode[0];option.textContent=mode[1];options.append(option);}mobileSelect.append(options);}
+      const heading=document.createElement('h2');heading.textContent=i18n('種目を選ぶ');choices.append(heading);
+      const mobileSelect=document.createElement('select');mobileSelect.className='mobile-mode-select';mobileSelect.id='mobileModeSelect';mobileSelect.setAttribute('aria-label',i18n('種目を選ぶ'));choices.append(mobileSelect);
+      for(const group of ['視覚・クリック','判断・キー操作','操作・タイミング']){const options=document.createElement('optgroup');options.label=i18n(group);for(const mode of modes.filter(m=>m[4]===group)){const option=document.createElement('option');option.value=mode[0];option.textContent=i18n(mode[1]);options.append(option);}mobileSelect.append(options);}
       mobileSelect.addEventListener('change',()=>document.getElementById(mobileSelect.value).click());
       const normal=document.createElement('button');normal.id='normalModeBtn';normal.type='button';normal.className='button ghost';
       normal.addEventListener('click',()=>{state.gridShot=state.gridMany=state.gridNine=state.apmMode=state.apmColorHold=state.attackMove=false;updateShotModeButtons();renderRanking();playSound('toggle');});
       const activeId=()=>state.targetPractice?'targetPracticeBtn':state.multitask?(state.multitaskTasks===5?'multitaskFiveBtn':'multitaskBtn'):state.attackMove?'attackMoveBtn':state.apmMode?(state.apmColorHold?'apmColorBtn':'apmBtn'):state.gridShot?(state.gridMany?(state.gridColor?'colorManyBtn':'gridManyBtn'):state.gridNine?'gridNineBtn':'gridShotBtn'):'normalModeBtn';
       for(const group of ['視覚・クリック','判断・キー操作','操作・タイミング']){
-        const section=document.createElement('div');section.className='mode-group';const title=document.createElement('h3');title.textContent=group;const row=document.createElement('div');row.className='mode-choices';section.append(title,row);choices.append(section);
+        const section=document.createElement('div');section.className='mode-group';const title=document.createElement('h3');title.textContent=i18n(group);const row=document.createElement('div');row.className='mode-choices';section.append(title,row);choices.append(section);
         for(const mode of modes.filter(m=>m[4]===group)){
           const button=mode[0]===normal.id?normal:document.getElementById(mode[0]);row.append(button);button.classList.remove('helpable');
           button.addEventListener('click',event=>{if(activeId()===button.id){event.stopImmediatePropagation();return;}},true);
         }
       }
       setup.innerHTML='<h2 id="selectedModeTitle"></h2><dl class="mode-facts"><dt>操作</dt><dd id="selectedModeInput"></dd><dt>ルール</dt><dd id="selectedModeRule"></dd></dl><h3 id="durationLabel">プレイ時間</h3>';
-      const durations=document.querySelector('[aria-label="時間モード"]');durations.classList.add('duration-choices');setup.append(durations);durations.querySelectorAll('button').forEach(b=>b.textContent=b.dataset.duration+'秒');
+      const durations=document.querySelector('[aria-label="時間モード"]');durations.classList.add('duration-choices');setup.append(durations);durations.querySelectorAll('button').forEach(b=>b.textContent=i18n(b.dataset.duration+'秒'));
       survivalBtn.classList.add('survival-toggle');survivalBtn.classList.remove('helpable');setup.append(survivalBtn);
       const context=document.createElement('div');context.className='menu-context';setup.append(context);
       const challenge=document.getElementById('manyChallenge').closest('label');context.append(challenge,document.getElementById('attackSettings'),document.getElementById('targetPracticeMap'));
       const fields=document.createElement('div');fields.className='settings-fields';pages[1].innerHTML='<h2>トレーニング設定</h2>';pages[1].append(fields);
       document.querySelectorAll('#controls .field').forEach(field=>fields.append(field));
       const extras=document.createElement('div');extras.className='extra-settings';extras.append(movingFocusBtn,calmBtn,soundBtn);pages[1].append(extras,modeHelp);
-      const menuVolume=document.createElement('label');menuVolume.className='field';menuVolume.textContent='効果音の音量 ';
+      const menuVolume=document.createElement('label');menuVolume.className='field';menuVolume.textContent=i18n('効果音の音量 ');
       const menuVolumeText=document.createElement('output'),menuVolumeInput=document.createElement('input');menuVolumeInput.id='menuVolume';menuVolumeInput.type='range';menuVolumeInput.min='0';menuVolumeInput.max='100';menuVolume.append(menuVolumeText,menuVolumeInput);fields.append(menuVolume);
       menuVolumeInput.addEventListener('input',()=>{volume.value=menuVolumeInput.value;volume.dispatchEvent(new Event('input',{bubbles:true}));});
-      const recordsTitle=document.createElement('h2');recordsTitle.textContent='このブラウザの記録';pages[2].append(recordsTitle,document.querySelector('#controls .ranking'));
+      const recordsTitle=document.createElement('h2');recordsTitle.textContent=i18n('このブラウザの記録');pages[2].append(recordsTitle,document.querySelector('#controls .ranking'));
       const summary=document.createElement('div');summary.className='session-summary';summary.id='sessionSummary';summary.setAttribute('aria-live','polite');panel.querySelector('.start-row').prepend(summary);
-      startBtn.textContent='トレーニング開始';startBtn.classList.remove('helpable');
+      startBtn.textContent=i18n('トレーニング開始');startBtn.classList.remove('helpable');
       // Move existing controls rather than cloning them, retaining their event handlers and settings.
       scroll.replaceChildren(...pages);
       const sync=()=>{
         const selected=modes.find(m=>m[0]===activeId())||modes[0];
-        mobileSelect.value=selected[0];menuVolumeInput.value=volume.value;menuVolumeText.textContent=volume.value+'%';
-        for(const m of modes){const b=document.getElementById(m[0]);b.textContent=m[1];b.setAttribute('aria-pressed',String(m===selected));}
-        document.getElementById('selectedModeTitle').textContent=selected[1];document.getElementById('selectedModeInput').textContent=selected[2];
-        document.getElementById('selectedModeRule').textContent=selected[3]+(state.survivalMode?' 3回ミスで終了。':'');
-        survivalBtn.textContent=(state.survivalMode?'☑':'☐')+' サバイバル：3ミスで終了';
-        summary.textContent=selected[1]+' · '+(state.multitask?'生存時間':state.duration+'秒')+(state.survivalMode?' · サバイバル':'')+(state.movingFocus?' · 中心移動':'');
-        durations.hidden=state.multitask;document.getElementById('durationLabel').textContent=state.multitask?'時間制限なし':'プレイ時間';
+        mobileSelect.value=selected[0];menuVolumeInput.value=volume.value;menuVolumeText.textContent=i18n(volume.value+'%');
+        for(const m of modes){const b=document.getElementById(m[0]);b.textContent=i18n(m[1]);b.setAttribute('aria-pressed',String(m===selected));}
+        document.getElementById('selectedModeTitle').textContent=i18n(selected[1]);document.getElementById('selectedModeInput').textContent=i18n(selected[2]);
+        document.getElementById('selectedModeRule').textContent=i18n(selected[3]+(state.survivalMode?' 3回ミスで終了。':''));
+        survivalBtn.textContent=i18n((state.survivalMode?'☑':'☐')+' サバイバル：3ミスで終了');
+        summary.textContent=i18n(selected[1]+' · '+(state.multitask?'生存時間':state.duration+'秒')+(state.survivalMode?' · サバイバル':'')+(state.movingFocus?' · 中心移動':''));
+        durations.hidden=state.multitask;document.getElementById('durationLabel').textContent=i18n(state.multitask?'時間制限なし':'プレイ時間');
         challenge.hidden=!(state.gridShot&&state.gridMany);
         const relevant={apmSpread:state.apmMode,focusSpeed:state.movingFocus};for(const [id,show] of Object.entries(relevant))document.getElementById(id).closest('.field').hidden=!show;
       };
@@ -4410,6 +4712,8 @@
     resetStats();
     showSafetyNotice();
     refreshPublicMenu();
+
+    initLocalization(()=>{updateOptions();refreshPublicMenu();syncScoreLabels();updateSurvivalHud();document.getElementById('targetMotionText').textContent=i18n(['OFF','ゆっくり','標準','速め'][Number(targetMotion.value)]);});
 
     if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
       window.addEventListener("load", () => {
